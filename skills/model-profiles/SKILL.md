@@ -1,49 +1,44 @@
 ---
 name: model-profiles
-description: Switch the active OpenCode model profile, create or edit a profile, or inspect per-agent model routing with scripts/profile.ps1 and scripts/profiles.json.
+description: Inspect OpenCode model routing, sync the shared selection, switch profiles, or create and edit profiles.
 ---
 
 # Model Profiles
 
-Profiles change only the model assigned to each agent. Prompts, permissions, MCP servers,
-plugins, and other shared settings stay in `opencode.json`.
+Use PowerShell 7+ and the installed `scripts/profile.ps1`. Set `$root` to the user's
+configuration directory if it differs from the default. The script targets the `opencode.json`
+beside `scripts/`, following file symlinks. A linked `scripts/` shares `profiles.json` with
+the checkout; a copy has its own selection.
 
-Files:
-
-- `scripts/profiles.json` — named profiles; every profile must define every agent configured in
-  `opencode.json`.
-- `scripts/profile.ps1` — validates the chosen profile, writes agent models into the active
-  `opencode.json` (following its symlink), records `active`, and runs `opencode reload`.
-
-Run from any directory; on Windows the live paths are under
-`%USERPROFILE%\.config\opencode`:
+## Inspect, sync or switch
 
 ```powershell
-pwsh -NoProfile -File "$HOME/.config/opencode/scripts/profile.ps1" list
-pwsh -NoProfile -File "$HOME/.config/opencode/scripts/profile.ps1" mixed
-pwsh -NoProfile -File "$HOME/.config/opencode/scripts/profile.ps1" openai
-pwsh -NoProfile -File "$HOME/.config/opencode/scripts/profile.ps1" go
+$root = "$HOME/.config/opencode"
+$selector = Join-Path $root 'scripts/profile.ps1'
+pwsh -NoProfile -File $selector list
 ```
 
-## Switch a profile
+- **Inspect:** stop after `list` for status. For exact routes, consult `scripts/profiles.json`.
+  Local agreement does not prove which model a running session uses.
+- **Sync:** `pwsh -NoProfile -File $selector sync` applies the manifest's `active` selection
+  locally without changing it. Use after a pull when asked to adopt the shared routing.
+- **Switch:** pass the requested name instead of `sync` to change `active` as well.
+  `openai` uses OpenAI, `go` uses DeepSeek, and `mixed` uses both.
 
-1. Run `list` and pick a profile name from `scripts/profiles.json`.
-2. Run the script with that name. It refuses unknown profiles, incomplete routing, and unknown
-   agent names.
-3. It writes the config and reloads OpenCode. Existing sessions may retain their selected model;
-   start a new session or reload the agent when you need the new primary model immediately.
+Only managed agent models are updated. After a change, verify with `list`. A reload warning
+means the write succeeded; suggest `/reload` if needed. On write failure, check `list` and
+the manifest diff before retrying. Never dump private configuration or commit a selection
+without authorization.
 
 ## Create or edit a profile
 
-1. Open `scripts/profiles.json` and duplicate an existing profile under `profiles` with a new
-   slug name.
-2. Set `provider/model#variant` for every agent key present in `opencode.json`. Keep every
-   profile complete; omitted agents are not silently inherited.
+1. Duplicate a route under `profiles` in `scripts/profiles.json`. Use a unique slug other
+   than `list` or `sync`. Leave `active` unchanged unless a switch was requested.
+2. Set `provider/model` or `provider/model#variant` for every managed agent. All profiles
+   must name the same agents. Each must exist in `opencode.json`; extra local agents are
+   preserved. Keep prompts, permissions, plugins and MCP out of the manifest.
 3. Prefer the standard `opencode-go/deepseek-v4.1-flash` variants (`#low` for lightweight roles,
    `#high` for implementation). Use `opencode-go/deepseek-v4.1-flash-fast` only when latency is
    worth the higher Go usage, and avoid Ultra Fast unless explicitly requested.
-4. Run `list` and apply the profile. The script updates `active` and reloads OpenCode.
-
-Keep shared workflow rules, permissions, and prompts in `opencode.json` and `prompts/`; do not
-copy them into profiles. If a new agent is added to `opencode.json`, add it to every profile
-before switching.
+4. Run `list` to validate the manifest. Confirm provider access and model availability
+   separately; apply the edited route only when requested.

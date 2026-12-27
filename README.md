@@ -29,9 +29,11 @@ A human-in-the-loop development workflow for [OpenCode](https://opencode.ai). Ca
 
    **Optional backlog:** install [`skills/task-backlog/`](skills/task-backlog/) and [`commands/todo.md`](commands/todo.md) together, preserving those paths. No extra service, configuration entry, or project backlog file is required.
 
+   **Optional model profiles (PowerShell 7+):** install [`skills/model-profiles/`](skills/model-profiles/) and the whole [`scripts/`](scripts/) directory. Link `scripts/` to the checkout to share your selection through Git, or copy it for a local selection.
+
 3. **Configure Capa.** For a new setup, use [`opencode.example.json`](opencode.example.json) as `opencode.json`. Otherwise merge its agent definitions and permissions into your existing config.
 
-   Choose available `provider/model` IDs for every agent; the example's choices are not requirements. Set `shell` to your Bash executable and replace path/API-key placeholders. Keep Capa's agent setup intact — don't rename agents or loosen approvals without reading the [configuration notes](docs/configuration.md) first. The Google provider settings and Gemini authentication plugin are optional.
+   The ten agents start on `mixed` (OpenAI and DeepSeek). For one provider, [select a model profile](docs/configuration.md#model-profiles): `openai` or `go` (DeepSeek via OpenCode Go). Without the selector, set each agent's model manually. Set `shell` to your Bash executable and replace path/API-key placeholders. Preserve agent IDs and approvals when merging.
 
 4. **Authenticate and configure optional tools.** Run:
 
@@ -41,7 +43,7 @@ A human-in-the-loop development workflow for [OpenCode](https://opencode.ai). Ca
 
    If enabled, install Engram so `engram mcp` is available and provide your Context7 API key. Otherwise set each unused MCP entry's `enabled` value to `false`.
 
-5. **Run `opencode` from your project.** The example selects `ingcapa-dev-orchestrator` by default. Restart after changing configuration, prompts, or skills so the updated setup is loaded. Project instructions and conventions still apply.
+5. **Run `opencode` from your project.** The example selects `ingcapa-dev-orchestrator` by default. Use `/reload` if changes are not picked up. Project instructions and conventions still apply.
 
 Keep private configuration out of Git. The example is an installation template, not proof of your effective permissions or a security sandbox.
 

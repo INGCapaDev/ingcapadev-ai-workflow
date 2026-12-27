@@ -10,13 +10,58 @@ The example uses `C:/Program Files/Git/bin/bash.exe`. On Windows, use Git Bash f
 
 Replace the `YOUR_USERNAME` and `C:/path/to/opencode` permission-path placeholders with intentional locations. Preserve the agent IDs, task allowlist, and reviewer/checker restrictions when merging. Global and project configuration can combine; review your effective setup rather than treating the example as an access-control guarantee.
 
+## Model profiles
+
+Use PowerShell 7+ and a UTF-8 `opencode.json` beside the installed `scripts/` directory.
+The selector reads that file, not `opencode.jsonc` or the merged configuration of a running
+session. For a custom configuration root, change `$root` below. Invoke the installed path,
+not the checkout path, when only `scripts/` is linked.
+
+```powershell
+$root = "$HOME/.config/opencode"
+$selector = Join-Path $root 'scripts/profile.ps1'
+pwsh -NoProfile -File $selector list
+```
+
+`list` compares local models with `active` in [`scripts/profiles.json`](../scripts/profiles.json)
+without writing. The example starts with `mixed`. Authenticate for the models you intend to use:
+
+| Profile | Routing |
+| --- | --- |
+| `mixed` | OpenAI for orchestration, UI, verification, reviews and exploration; DeepSeek for the worker, general, title and summary |
+| `openai` | OpenAI only, including Luna for title and summary |
+| `go` | DeepSeek only, through OpenCode Go |
+
+**Choose a profile** by name, for example `pwsh -NoProfile -File $selector go`. This sets
+`active` and applies the models locally. To share that choice, version the manifest in your
+own checkout, not your private configuration. The script does not run Git.
+
+**Follow a shared choice** after pulling changes or installing on another computer:
+
+```powershell
+pwsh -NoProfile -File $selector list
+pwsh -NoProfile -File $selector sync
+pwsh -NoProfile -File $selector list
+```
+
+`sync` applies the existing selection without changing the manifest. It replaces local model
+overrides for managed agents only. Extra agents, permissions, MCP and plugins stay local.
+When models already match, the selector skips the config write and reload. A reload warning
+does not undo a successful write; check `list` and use `/reload` if needed.
+
+If validation fails, check that every profile names the same agents and each exists in
+`opencode.json`. For older installations, merge `capa-ui`, its prompt and the orchestrator's
+specific delegation allowance from the example. The UI worker cannot delegate further.
+If a config write fails after switching, the selector attempts to restore the previous
+manifest. After interruption or rollback failure, inspect `list` and the manifest diff before
+choosing whether to `sync` or reselect a profile. Never publish private config or credentials.
+
 ## Optional Integrations
 
 The [optional backlog](../README.md#optional-project-backlog) is a local Markdown capability, not an MCP integration. Install [`commands/todo.md`](../commands/todo.md) and the complete [`skills/task-backlog/`](../skills/task-backlog/) directory together under `~/.config/opencode`, with Capa prompts/references from the same revision. Preserve existing command/skill overrides and permissions; no provider, MCP, plugin, or backlog-specific configuration is needed. Backlog files belong to the consuming project, not the installation directory.
 
 - **Engram:** install it separately so the example's `engram mcp --tools=agent` command is available.
 - **Context7:** configure the remote MCP entry's API key.
-- **Google/Gemini:** the example's provider settings and `opencode-gemini-auth` plugin are provider-specific conveniences, not Capa requirements. Remove them if your provider setup does not use them.
 - **Subagent statusline:** [`opencode-subagent-statusline`](https://github.com/Joaquinvesapa/sub-agent-statusline) is an optional terminal plugin that surfaces subagent session state. OpenCode 2 configures terminal plugins in `cli.json`, where `tui.json` plugin entries are not read; 2.x releases do not load on OpenCode 1, which needs `opencode-subagent-statusline@1.3.1` (or `@legacy`) in `tui.json`. It requires Node 22.13 or newer. Do not install it with `opencode plugin add`: that command registers a server plugin in `opencode.json`, where a terminal-only package fails. Restart OpenCode after editing the configuration.
 
 To disable unused MCP servers, merge the relevant overrides into your configuration:
