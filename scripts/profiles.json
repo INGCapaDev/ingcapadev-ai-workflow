@@ -1,0 +1,43 @@
+{
+  "kind": "ingcapadev.opencode-profiles",
+  "version": 1,
+  "active": "mixed",
+  "profiles": {
+    "openai": {
+      "ingcapa-dev-orchestrator": "openai/gpt-6.3-astra#medium",
+      "capa-worker": "openai/gpt-6.3-astra#medium",
+      "sub-verify": "openai/gpt-6.2-sol#medium",
+      "sub-review-standards": "openai/gpt-6.3-astra#medium",
+      "sub-review-plan": "openai/gpt-6.2-sol#medium",
+      "explore": "openai/gpt-6-luna#high",
+      "general": "openai/gpt-6.2-sol#medium",
+      "title": "opencode-go/deepseek-v4.1-flash#low",
+      "summary": "opencode-go/deepseek-v4.1-flash#low",
+      "capa-ui": "openai/gpt-6.3-astra#medium"
+    },
+    "go": {
+      "ingcapa-dev-orchestrator": "opencode-go/deepseek-v4.1-flash#high",
+      "capa-worker": "opencode-go/deepseek-v4.1-flash#high",
+      "sub-verify": "opencode-go/deepseek-v4.1-flash#high",
+      "sub-review-standards": "opencode-go/deepseek-v4.1-flash#high",
+      "sub-review-plan": "opencode-go/deepseek-v4.1-flash#high",
+      "explore": "opencode-go/deepseek-v4.1-flash#low",
+      "general": "opencode-go/deepseek-v4.1-flash#high",
+      "title": "opencode-go/deepseek-v4.1-flash#low",
+      "summary": "opencode-go/deepseek-v4.1-flash#low",
+      "capa-ui": "opencode-go/deepseek-v4.1-flash#high"
+    },
+    "mixed": {
+      "ingcapa-dev-orchestrator": "openai/gpt-6.3-astra#medium",
+      "capa-worker": "opencode-go/deepseek-v4.1-flash#high",
+      "sub-verify": "openai/gpt-6.2-sol#medium",
+      "sub-review-standards": "openai/gpt-6.3-astra#medium",
+      "sub-review-plan": "openai/gpt-6.2-sol#medium",
+      "explore": "openai/gpt-6-luna#high",
+      "general": "opencode-go/deepseek-v4.1-flash#high",
+      "title": "opencode-go/deepseek-v4.1-flash#low",
+      "summary": "opencode-go/deepseek-v4.1-flash#low",
+      "capa-ui": "openai/gpt-6.3-astra#medium"
+    }
+  }
+}

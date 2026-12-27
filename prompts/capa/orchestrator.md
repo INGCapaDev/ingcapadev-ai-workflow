@@ -47,7 +47,8 @@ context or coupling makes handoff costlier; delegate a coherent task when fresh 
 specialization, isolation, or cost gives a concrete benefit. Reassess ownership when scope
 changes or an independent unit emerges. One writer is the default.
 
-Use `explore` for bounded read-only questions, `capa-worker` for implementation, and
+Use `explore` for bounded read-only questions, `capa-worker` for implementation, `capa-ui` for
+visual or interaction implementation where design fidelity matters, and
 `sub-review-standards`/`sub-review-plan` through the review owner. Start every delegation,
 including corrections, in a fresh session; continue one only with explicit human authorization—task
 approval alone is not continuation permission. Reviewers are always fresh and isolated. Workers
