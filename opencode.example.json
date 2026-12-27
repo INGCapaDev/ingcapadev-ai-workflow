@@ -22,7 +22,7 @@
     "ingcapa-dev-orchestrator": {
       "description": "Capa v3 senior developer - implements, delegates, owns plan state and human transitions",
       "mode": "primary",
-      "model": "openai/gpt-6.1-sol#medium",
+      "model": "openai/gpt-6.3-astra#medium",
       "system": "{file:./prompts/capa/orchestrator.md}",
       "permissions": [
         {
@@ -38,6 +38,11 @@
         {
           "action": "subagent",
           "resource": "capa-worker",
+          "effect": "allow"
+        },
+        {
+          "action": "subagent",
+          "resource": "capa-ui",
           "effect": "allow"
         },
         {
@@ -60,8 +65,21 @@
     "capa-worker": {
       "description": "Bounded Capa implementation worker",
       "mode": "subagent",
-      "model": "openai/gpt-6.1-sol#medium",
+      "model": "opencode-go/deepseek-v4.1-flash#high",
       "system": "{file:./prompts/capa/worker.md}",
+      "permissions": [
+        {
+          "action": "subagent",
+          "resource": "*",
+          "effect": "deny"
+        }
+      ]
+    },
+    "capa-ui": {
+      "description": "Bounded UI implementation worker",
+      "mode": "subagent",
+      "model": "openai/gpt-6.3-astra#medium",
+      "system": "{file:./prompts/capa/ui-worker.md}",
       "permissions": [
         {
           "action": "subagent",
@@ -73,7 +91,7 @@
     "sub-verify": {
       "description": "Optional read-only Capa checker",
       "mode": "subagent",
-      "model": "openai/gpt-6.1-sol#medium",
+      "model": "openai/gpt-6.2-sol#medium",
       "system": "{file:./prompts/capa/checker.md}",
       "permissions": [
         {
@@ -91,7 +109,7 @@
     "sub-review-standards": {
       "description": "Read-only Capa standards review axis",
       "mode": "subagent",
-      "model": "openai/gpt-6.1-sol#medium",
+      "model": "openai/gpt-6.3-astra#medium",
       "system": "{file:./prompts/capa/review-standards.md}",
       "permissions": [
         {
@@ -114,7 +132,7 @@
     "sub-review-plan": {
       "description": "Read-only Capa plan-conformance review axis",
       "mode": "subagent",
-      "model": "openai/gpt-6.1-sol#medium",
+      "model": "openai/gpt-6.2-sol#medium",
       "system": "{file:./prompts/capa/review-plan.md}",
       "permissions": [
         {
@@ -135,7 +153,7 @@
       ]
     },
     "explore": {
-      "model": "openai/gpt-6-luna#xhigh",
+      "model": "openai/gpt-6-luna#high",
       "permissions": [
         {
           "action": "edit",
@@ -150,13 +168,13 @@
       ]
     },
     "general": {
-      "model": "openai/gpt-6.1-sol#medium"
+      "model": "opencode-go/deepseek-v4.1-flash#high"
     },
     "title": {
-      "model": "openai/gpt-6-luna#medium"
+      "model": "opencode-go/deepseek-v4.1-flash#low"
     },
     "summary": {
-      "model": "openai/gpt-6.1-sol#low"
+      "model": "opencode-go/deepseek-v4.1-flash#low"
     }
   },
   "mcp": {
