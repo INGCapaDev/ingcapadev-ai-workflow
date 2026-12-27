@@ -11,8 +11,8 @@
       "sub-review-plan": "openai/gpt-6.2-sol#medium",
       "explore": "openai/gpt-6-luna#high",
       "general": "openai/gpt-6.2-sol#medium",
-      "title": "opencode-go/deepseek-v4.1-flash#low",
-      "summary": "opencode-go/deepseek-v4.1-flash#low",
+      "title": "openai/gpt-6-luna#high",
+      "summary": "openai/gpt-6-luna#high",
       "capa-ui": "openai/gpt-6.3-astra#medium"
     },
     "go": {
