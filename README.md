@@ -23,7 +23,7 @@ A human-in-the-loop development workflow for [OpenCode](https://opencode.ai). Ca
    - [`AGENTS.md`](AGENTS.md): merge the baseline with your existing instructions.
    - The five core development commands in [`commands/`](commands/): `plan.md`, `proceed.md`, `review.md`, `reslice.md`, and `improve-ai.md`.
    - [`prompts/capa/`](prompts/capa/): all role prompts and their references.
-   - These complete skill directories: [`planning`](skills/planning/), [`review`](skills/review/), [`improve-ai`](skills/improve-ai/), [`code-quality`](skills/code-quality/), [`coding-conventions`](skills/coding-conventions/), [`conventional-commits`](skills/conventional-commits/), and [`writing-for-agents`](skills/writing-for-agents/).
+   - These complete skill directories: [`planning`](skills/planning/), [`review`](skills/review/), [`swarm`](skills/swarm/), [`improve-ai`](skills/improve-ai/), [`code-quality`](skills/code-quality/), [`coding-conventions`](skills/coding-conventions/), [`conventional-commits`](skills/conventional-commits/), and [`writing-for-agents`](skills/writing-for-agents/).
 
    Copy each skill's references and companion files, not just `SKILL.md`. Preserve personal commands, skills, plugins, and credentials. Never copy a `PLAN.md` — those are per-project work notes, not install files. Use prompts, skills, and configuration from the same revision.
 
@@ -33,7 +33,7 @@ A human-in-the-loop development workflow for [OpenCode](https://opencode.ai). Ca
 
 3. **Configure Capa.** For a new setup, use [`opencode.example.json`](opencode.example.json) as `opencode.json`. Otherwise merge its agent definitions and permissions into your existing config.
 
-   The ten agents start on `mixed` (OpenAI and DeepSeek). For one provider, [select a model profile](docs/configuration.md#model-profiles): `openai` or `go` (DeepSeek via OpenCode Go). Without the selector, set each agent's model manually. Set `shell` to your Bash executable and replace path/API-key placeholders. Preserve agent IDs and approvals when merging.
+   The nine managed routes start on `mixed` (OpenAI and DeepSeek). For one provider, [select a model profile](docs/configuration.md#model-profiles): `openai` or `go` (DeepSeek via OpenCode Go). Without the selector, set each agent's model manually. Set `shell` to your Bash executable and replace path/API-key placeholders. Follow the [upgrade notes](docs/configuration.md#agent-upgrade) when merging.
 
 4. **Authenticate and configure optional tools.** Run:
 
@@ -68,7 +68,7 @@ For work with meaningful decisions:
 
 **Verification and review are different.** Checks and inspection show the change works. `/review` gives a second opinion from a fresh perspective, against quality standards, your plan, or both. Either way, you inspect the result before anything is accepted — that checkpoint is always yours.
 
-`/review` only reports — it changes nothing. Accepting a task never commits, pushes, or deploys it; those need your separate go-ahead. Nothing here runs builds, creates tests, or loops on its own.
+`/review` only reports. Accepting a task never commits, pushes, or deploys it; those need your separate go-ahead. During implementation Capa can extend existing tests for a concrete regression and run required project checks.
 
 ### Optional Project Backlog
 
@@ -91,10 +91,10 @@ To adopt the backlog in a project — including for coworkers without this workf
 
 ## Customize and Understand the System
 
-- [`AGENTS.md`](AGENTS.md): the baseline rules — how Capa works, which skills load when, and how memory is handled.
+- [`AGENTS.md`](AGENTS.md): shared engineering, authorization and memory preferences. The orchestrator owns delegation and skill routing.
 - [`opencode.example.json`](opencode.example.json): Capa and its helpers, prompts included ([`prompts/capa/orchestrator.md`](prompts/capa/orchestrator.md)). Start from the example, then make it yours.
 - [`skills/planning/`](skills/planning/), [`skills/review/`](skills/review/), and [`skills/improve-ai/`](skills/improve-ai/): how planning, review, and self-improvement work. [`docs/configuration.md`](docs/configuration.md) covers setup details and permission boundaries.
-- [`skills/pr/`](skills/pr/) is an optional helper for concise PR descriptions; copy the whole directory to install it.
+- [`skills/pr/`](skills/pr/) supports preparation, visual explanations and separately requested monitoring. Copy the whole directory to install it.
 
 Your plan lives in `PLAN.md`; Git holds the code. When enabled, Engram remembers accepted decisions across sessions instead of duplicating the plan.
 

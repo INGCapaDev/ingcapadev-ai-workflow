@@ -10,6 +10,29 @@ The example uses `C:/Program Files/Git/bin/bash.exe`. On Windows, use Git Bash f
 
 Replace the `YOUR_USERNAME` and `C:/path/to/opencode` permission-path placeholders with intentional locations. Preserve the agent IDs, task allowlist, and reviewer/checker restrictions when merging. Global and project configuration can combine; review your effective setup rather than treating the example as an access-control guarantee.
 
+## Agent upgrade
+
+Back up the local setup. Replace `sub-review-standards` and `sub-review-plan` and their
+delegation entries with `capa-reviewer` from the example. Retire the two old review prompts.
+Update prompts, skills (including `swarm`), profiles and agent rules together. Add the
+`general` allowance and remove old global verification wildcards. Preserve unrelated local
+agents and settings. Compare `list` and the effective agents before delegating. To roll back,
+restore the matching set together; `sync` changes models only.
+
+On [OpenCode 2.6.7](https://github.com/anomalyco/opencode/tree/v2.6.7/packages/core/src),
+`session/model-request.ts` and `plugin/optimize.ts` make a custom `system` replace the
+provider base and skip model optimization. Only Capa roles use custom prompts to enforce
+their assignments. Build, Plan, Explore and General retain their upstream prompts.
+The same reviewer runs in separate fresh sessions against one frozen input when both axes
+are requested. `sub-verify` retains approved command execution for independent evidence.
+
+For new children `tool/plugin/subagent.ts` uses an explicit override, configured agent
+model, then parent model in that order. Reserve overrides for explicit model requests.
+An existing child can retain its previous model; start fresh after routing changes.
+`tool/plugin/codemode-agents.ts` gates `agent`, `agent.start` and `llm` behind
+`codemode_agents`. Both child launch paths check the `subagent` permission. `llm` is
+tool-free and can inherit the parent model. Capa requires no experimental flags or plugin.
+
 ## Model profiles
 
 Use PowerShell 7+ and a UTF-8 `opencode.json` beside the installed `scripts/` directory.
@@ -28,7 +51,7 @@ without writing. The example starts with `mixed`. Authenticate for the models yo
 
 | Profile | Routing |
 | --- | --- |
-| `mixed` | OpenAI for orchestration, UI, verification, reviews and exploration; DeepSeek for the worker, general, title and summary |
+| `mixed` | Astra medium for lead and UI; Sol medium for review and evidence; DeepSeek Flash high for worker and General, low for Explore, title and summary |
 | `openai` | OpenAI only, including Luna for title and summary |
 | `go` | DeepSeek only, through OpenCode Go |
 
@@ -79,11 +102,27 @@ If you already use a memory adapter, reconcile its behavior with [AGENTS.md's me
 
 ## Permission Boundaries
 
-The template starts shell commands at `ask`, then allows ordinary Git/GitHub inspection, filesystem metadata, search, and listed lint/typecheck/format/test commands. Later rules keep output files, external helpers, search preprocessors, snapshot updates, and delivery approval-gated.
+Shell defaults to `ask` with exceptions for inspection, search and tool versions.
+For trusted projects, review the script, hooks, dependencies and side effects first.
+Merge only the exact approved commands into that project's `.opencode/opencode.json`.
+For example, for a repository with a reviewed Node regression check:
+
+```json
+{
+  "permissions": [
+    { "action": "shell", "resource": "node --test test/checkout.test.mjs", "effect": "allow" }
+  ]
+}
+```
+
+Reassess on script or trust changes. The last matching rule wins; agent rules follow
+global rules. Check effective permissions after merging. Do not grant package prefixes
+or assume a matching command limits the working directory, subprocesses or file access.
 
 - Git inspection accepts ordinary argument variations. For captured review evidence, use `--no-ext-diff --no-textconv`; raw hashing uses `git hash-object --no-filters -- <file>`.
 - Git configuration-value queries may expose secrets and are not preapproved. `git grep` also remains approval-gated because option variants can launch pager helpers; use dedicated search tools or ordinary `rg`/`grep` instead.
-- Formatters, lint autofix, and trusted test scripts can write files even when allowed. Shell access is not read-only execution. The checker and native `explore` deny editor writes and delegation but retain shell access; the review axes additionally deny Bash.
+- Formatters, lint autofix and tests can write files. The checker denies editor writes and delegation. Explore also denies shell. Explore and the reviewer can read `.env.example` templates; keep them free of secrets.
+- Supply frozen inputs directly to the reviewer. Its rules allow skills, deny `.env` files and variants except the template, block `*opencode.json*` and ask for other reads. Inspect requested paths before approval; filenames alone cannot identify secrets.
 - Parsed commands are evaluated separately. A permitted inspection inside an arbitrary script does not approve that whole script. Operator-pattern rules are conservative checks, not a shell sandbox.
 - Dedicated Read-tool secret rules do not govern shell search. `opencode.json` being gitignored is publication hygiene, not access control. Keep credentials out of shared files and avoid private configuration dumps.
 

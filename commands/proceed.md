@@ -3,6 +3,7 @@ description: Continue the current plan through one task, then stop for human rev
 agent: ingcapa-dev-orchestrator
 ---
 
-Follow `prompts/capa/orchestrator.md` and its planned procedure for the current approved plan.
+Follow the orchestrator's planned execution and resume procedure for the current approved
+plan, including its acceptance rules. Execute at most one slice and stop for the human.
 
 Context: $ARGUMENTS

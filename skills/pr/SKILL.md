@@ -1,6 +1,6 @@
 ---
 name: pr
-description: "Use when writing a PR body."
+description: "Prepare or draft a pull request, publish it with approval, or monitor requested checks and reviews."
 metadata:
   credits:
     skill: show-me
@@ -9,7 +9,15 @@ metadata:
     url: "https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md"
 ---
 
-Use this template for writing the PR body:
+Keep one logical change. Check repository contribution rules, template, base, head and
+the full attributable diff. Use `conventional-commits` for the title subject to local rules.
+Run relevant package checks and required gates. Show behavioral evidence, gaps, risk and
+recovery. Follow the repository template first; otherwise adapt the visual format below.
+
+Preparation returns a draft. Publishing (including opening a draft PR), pushing, monitoring
+and merging each need explicit authorization. For requested monitoring, inspect checks and
+review feedback on the current head until the agreed stopping point; report blockers and
+stale results. Never bypass protections or infer permission to fix, rerun or merge.
 
 ```markdown
 ## Summary
@@ -29,12 +37,12 @@ Use this template for writing the PR body:
 
 **Blast Radius:** <one-word description>
 
-<optional: potential ramifications of merge>
+<likely consequences and how to roll back or repair>
 ```
 
 ## Sections
 
-Skip all preambles and keep prose brief. Use the user's domain language from `GLOSSARY.md`.
+Keep prose brief. Use the project's domain language and `GLOSSARY.md` when present.
 
 ### Summary
 

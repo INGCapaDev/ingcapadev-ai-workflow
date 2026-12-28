@@ -26,36 +26,16 @@
   project's error model. A useful one-use abstraction may own a concept or reduce caller knowledge.
 - Agree on meaningful API, domain, ownership and structural choices before coding; settle
   routine details within the agreed design.
-- Verify changed behavior proportionately using inspection, relevant existing checks, runtime
-  observations or structural evidence. Preserve the actual exit status when filtering or
-  combining output. Inspection is not runtime proof; disclose missing evidence.
-- Create tests only when requested or required by the project. Recommend a focused test for an
-  important high-risk business rule when there is an established setup; wait for authorization.
-- Run builds only when requested or when build behavior is the subject. Do not run routine builds.
+- Iterate with the narrowest relevant check. Exercise changed behavior at its real boundary
+  when feasible. Recheck the integrated revision and complete required project checks before
+  delivery. Preserve exit status and distinguish inspection from runtime proof and gaps.
+- Within authorized implementation, extend existing tests for a concrete regression or
+  invariant when useful. Prefer one representative case; avoid speculative harnesses.
+- Run builds only when required, requested or investigating build behavior.
 - Before handoff, reconcile the attributable diff with the agreed behavior, quality guidance,
   ownership, contracts and conceptual complexity. Remove unjustified abstractions, duplication
   and unrelated work. Remove temporary verification artifacts; if cleanup is blocked, report
   them explicitly. Passing checks do not replace this reconciliation.
-
-## Skill routing
-
-Load applicable skills before task-specific work using exact registered paths. Never load
-unrelated skills; reuse guidance already loaded while it remains applicable. Apply the selected
-guidance; loading a skill alone is not evidence of compliance.
-
-| Context | Skill |
-|---|---|
-| Authoring agent-facing instructions (skills, prompts, commands, `AGENTS.md`) | `writing-for-agents` |
-| Writing or suggesting a commit message | `conventional-commits` |
-| Material design discussion, work breakdown, or `/plan` | `planning` |
-| Substantive code implementation; Standards judgment | `code-quality` root, `coding-conventions`, then only applicable references |
-| Targeted design or correction question | `code-quality` |
-| Task-critical convention question | `coding-conventions`, then only applicable references |
-| Explicit independent review or caller-supplied frozen task review | `review` |
-| Google Workspace executive assistance | `gws-executive-assistant` |
-
-Mechanical edits normally need no coding-convention load; `coding-conventions` owns
-applicability. Project rules and authoring guidance for AI-facing documents remain binding.
 
 ## Engram Persistent Memory
 
@@ -65,5 +45,5 @@ not require memory; missing essential context does not block work.
 - Save only human-accepted durable knowledge not owned by Git, repository docs or the active
   `PLAN.md`. Summarize primary sessions only for significant accepted work or durable outcomes.
 - Search only for genuine recall, unknown past work or likely duplication of an identified effort.
-- In delegated work only Capa writes plans, memory and summaries. Specialists return memory
-  candidates. After compaction, recover the assignment and role and ask Capa for missing context.
+- In delegated work the parent owns persistent updates. Recover the assignment after compaction
+  and request missing context from the parent.

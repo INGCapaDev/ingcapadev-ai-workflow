@@ -1,6 +1,6 @@
 ---
 name: coding-conventions
-description: Routes substantive code implementation, Standards judgment, and task-critical design or correction questions to applicable project, TypeScript, React, Hono, Go, or architecture conventions.
+description: Route implementation, design and Standards questions to project, TypeScript, React, Hono, Go, database or architecture conventions.
 ---
 
 # Coding Conventions
@@ -35,6 +35,8 @@ the approved plan, then these references, then ecosystem defaults.
 - [Hono](references/hono.md) — Hono route registration, handlers, or middleware; add TypeScript
   when applicable.
 - [Go](references/go.md) — substantive Go implementation.
+- [Database](references/database.md) — persistent invariants, queries, concurrent writes,
+  transactions, migrations or recovery.
 - [Architecture](references/architecture.md) — adding or reshaping responsibilities,
   module/component structure, contracts, dependencies, or ownership boundaries, not merely
   editing logic inside an existing module.

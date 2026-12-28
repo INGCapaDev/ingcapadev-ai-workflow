@@ -103,18 +103,17 @@ attributable, stable, tool-readable candidate with explicit exclusions and gaps.
 
 ## 4. Dispatch fresh independent axes
 
-Dispatch only `sub-review-standards` and/or `sub-review-plan`, each in a fresh isolated session,
-in parallel when both run. Preserve their read-only, non-delegating, editor and Bash restrictions.
-Supply identical scope, code/diff and context; exclude writer reasoning and the other axis's
-findings.
+Dispatch `capa-reviewer` once per selected axis in fresh isolated sessions, in parallel
+when both run. Specify one axis and the severity definitions below. Preserve the read-only,
+non-delegating, editor and shell restrictions.
+Supply identical scope, code/diff and shared context plus reporting meanings. Include
+frozen content and applicable references inline so reviewers need no live file reads.
+Exclude credentials, writer reasoning and the other axis's findings.
 
 - **Standards:** supply `skills/code-quality/SKILL.md`, `skills/coding-conventions/SKILL.md`,
-  applicable references and AI authoring guidance when relevant. Follow
-  `prompts/capa/review-standards.md` for judgment and coverage; separate violations from
-  preferences and valid tradeoffs.
+  applicable references and AI authoring guidance when relevant.
 - **Plan conformance:** supply the approved plan, relevant tasks and decisions, acceptance,
   original wording or locators, and functional/seam/recovery evidence without the quality corpus.
-  Follow `prompts/capa/review-plan.md` for conformance.
 
 Reviewers consume the frozen input. Missing context may be requested through the owner and
 supplied identically; disclose unresolved gaps instead of reading a different live candidate.

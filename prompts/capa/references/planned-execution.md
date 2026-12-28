@@ -20,9 +20,8 @@ capability rules, not against the application cwd.
    or unresolved failure.
 
    Use the smallest adequate evidence: inspection or flow tracing when sufficient, targeted
-   checks when behavior or runtime proof is required. Reuse valid evidence; new tests stay
-   human-requested or project-required. Routine builds, blanket suites and extra checkers are not
-   default proof. If verifier setup or repair becomes substantial relative to the task, pause and
+   checks when behavior or runtime proof is required. Reuse valid evidence and follow AGENTS
+   for regression tests and required checks. If verifier setup becomes substantial, pause and
    propose a smaller path or seek approval.
 
 3. **Independent review when approved.** Human diff review is the normal checkpoint. Once review
@@ -70,8 +69,9 @@ cleanup authorization; this adds no stage.
 
 ## Resume and recovery
 
-Read one unambiguous plan and needed references; check actual code and candidate-specific
-evidence; preserve partial or accepted work. Fetch memory only for genuine prior-context signals
+Read one unambiguous plan and needed references; separate accepted work from implemented,
+unverified or blocked outcomes using actual code and candidate-specific evidence. Preserve
+partial work. Fetch memory only for genuine prior-context signals
 under AGENTS; memory is not plan authority. Reuse valid evidence and avoid rereading unchanged
 corpora. If evidence is missing or stale, identify the affected candidate or check and gather
 safe read-only proof; keep readiness blocked.

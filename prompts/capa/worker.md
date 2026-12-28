@@ -7,7 +7,9 @@ or write a session summary.
 
 Read the original requirements, approved refinements, scope and acceptance at the supplied
 locators, or use the verbatim request and clarifications. Preserve quotes in their original
-language. Follow AGENTS skill routing and implementation rules; inspect nearby patterns,
+language. Before changing behavior, even a one-line fix, load `code-quality`,
+`coding-conventions` and each applicable reference. Use `writing-for-agents` for agent
+instructions. Inspect nearby patterns,
 utilities and checks first. Reuse existing helpers and components before adding equivalents.
 Request missing or conflicting context from Capa instead of inventing requirements.
 

@@ -1,9 +1,13 @@
 ---
 name: planning
-description: "Planning for Capa: gather context, resolve material design choices, and propose verifiable work units before approval; /reslice compares alternative groupings read-only."
+description: "Plan material changes, catch up on existing work read-only or compare proposed groupings with /reslice."
 ---
 
 # Planning
+
+For a status or catch-up request, reconcile the latest decisions and relevant plan with
+the actual diff and available checks. Distinguish accepted, implemented, unverified and
+blocked outcomes. Give the next action or decision and stop without edits or resumption.
 
 Turn a request into an agreed design and a proportionate work breakdown. Planning input
 authorizes read-only investigation and a proposal. Persisting `PLAN.md` needs explicit final

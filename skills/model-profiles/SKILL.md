@@ -19,7 +19,9 @@ pwsh -NoProfile -File $selector list
 ```
 
 - **Inspect:** stop after `list` for status. For exact routes, consult `scripts/profiles.json`.
-  Local agreement does not prove which model a running session uses.
+  Compare effective routes via `opencode debug agents`, selecting only IDs and models.
+  Project overrides and existing sessions can differ. Check Explore before broad research;
+  if its route is absent or unexpected, report drift and avoid inherited-model fan-out.
 - **Sync:** `pwsh -NoProfile -File $selector sync` applies the manifest's `active` selection
   locally without changing it. Use after a pull when asked to adopt the shared routing.
 - **Switch:** pass the requested name instead of `sync` to change `active` as well.

@@ -20,7 +20,7 @@
   },
   "agents": {
     "ingcapa-dev-orchestrator": {
-      "description": "Capa v3 senior developer - implements, delegates, owns plan state and human transitions",
+      "description": "Capa implementation, delegation and human decisions",
       "mode": "primary",
       "model": "openai/gpt-6.3-astra#medium",
       "system": "{file:./prompts/capa/orchestrator.md}",
@@ -33,6 +33,11 @@
         {
           "action": "subagent",
           "resource": "explore",
+          "effect": "allow"
+        },
+        {
+          "action": "subagent",
+          "resource": "general",
           "effect": "allow"
         },
         {
@@ -52,12 +57,7 @@
         },
         {
           "action": "subagent",
-          "resource": "sub-review-standards",
-          "effect": "allow"
-        },
-        {
-          "action": "subagent",
-          "resource": "sub-review-plan",
+          "resource": "capa-reviewer",
           "effect": "allow"
         }
       ]
@@ -106,54 +106,51 @@
         }
       ]
     },
-    "sub-review-standards": {
-      "description": "Read-only Capa standards review axis",
-      "mode": "subagent",
-      "model": "openai/gpt-6.3-astra#medium",
-      "system": "{file:./prompts/capa/review-standards.md}",
-      "permissions": [
-        {
-          "action": "edit",
-          "resource": "*",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "*",
-          "effect": "deny"
-        },
-        {
-          "action": "subagent",
-          "resource": "*",
-          "effect": "deny"
-        }
-      ]
-    },
-    "sub-review-plan": {
-      "description": "Read-only Capa plan-conformance review axis",
+    "capa-reviewer": {
+      "description": "Independent read-only review of one frozen candidate axis",
       "mode": "subagent",
       "model": "openai/gpt-6.2-sol#medium",
-      "system": "{file:./prompts/capa/review-plan.md}",
+      "system": "{file:./prompts/capa/reviewer.md}",
       "permissions": [
         {
-          "action": "edit",
+          "action": "*",
           "resource": "*",
           "effect": "deny"
         },
         {
-          "action": "shell",
+          "action": "read",
           "resource": "*",
+          "effect": "ask"
+        },
+        {
+          "action": "read",
+          "resource": "*opencode.json*",
           "effect": "deny"
         },
         {
-          "action": "subagent",
-          "resource": "*",
+          "action": "read",
+          "resource": "*.env",
           "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "*.env.*",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "*.env.example",
+          "effect": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "*",
+          "effect": "allow"
         }
       ]
     },
     "explore": {
-      "model": "openai/gpt-6-luna#high",
+      "model": "opencode-go/deepseek-v4.1-flash#low",
       "permissions": [
         {
           "action": "edit",
@@ -164,6 +161,26 @@
           "action": "subagent",
           "resource": "*",
           "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "*.env",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "*.env.*",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "*.env.example",
+          "effect": "allow"
         }
       ]
     },
@@ -525,333 +542,18 @@
     },
     {
       "action": "shell",
-      "resource": "pnpm lint*",
+      "resource": "node --version",
       "effect": "allow"
     },
     {
       "action": "shell",
-      "resource": "pnpm run lint*",
+      "resource": "go version",
       "effect": "allow"
     },
     {
       "action": "shell",
-      "resource": "pnpm typecheck*",
+      "resource": "pwsh --version",
       "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "pnpm run typecheck*",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "pnpm type-check*",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "pnpm run type-check*",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "pnpm format*",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "pnpm run format*",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "pnpm test*",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "pnpm run test*",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "npm run lint*",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "npm run typecheck*",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "npm run type-check*",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "npm run format*",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "npm test*",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "npm run test*",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "yarn lint*",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "yarn run lint*",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "yarn typecheck*",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "yarn run typecheck*",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "yarn type-check*",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "yarn run type-check*",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "yarn format*",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "yarn run format*",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "yarn test*",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "yarn run test*",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "bun run lint*",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "bun run typecheck*",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "bun run type-check*",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "bun run format*",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "bun test*",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "bun run test*",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "pnpm exec tsc --noEmit*",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "pnpm exec eslint *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "pnpm exec prettier *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "pnpm exec biome check *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "pnpm exec biome lint *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "pnpm exec biome format *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "npx --no-install tsc --noEmit*",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "npx --no-install eslint *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "npx --no-install prettier *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "tsc --noEmit*",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "eslint *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "prettier *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "go test *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "go vet *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "go fmt *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "gofmt *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "ruff check *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "ruff format *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "black *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "mypy *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "pytest",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "pytest *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "pnpm *--update*",
-      "effect": "ask"
-    },
-    {
-      "action": "shell",
-      "resource": "pnpm * -u*",
-      "effect": "ask"
-    },
-    {
-      "action": "shell",
-      "resource": "pnpm * -U*",
-      "effect": "ask"
-    },
-    {
-      "action": "shell",
-      "resource": "npm *--update*",
-      "effect": "ask"
-    },
-    {
-      "action": "shell",
-      "resource": "npm * -u*",
-      "effect": "ask"
-    },
-    {
-      "action": "shell",
-      "resource": "npm * -U*",
-      "effect": "ask"
-    },
-    {
-      "action": "shell",
-      "resource": "yarn *--update*",
-      "effect": "ask"
-    },
-    {
-      "action": "shell",
-      "resource": "yarn * -u*",
-      "effect": "ask"
-    },
-    {
-      "action": "shell",
-      "resource": "yarn * -U*",
-      "effect": "ask"
-    },
-    {
-      "action": "shell",
-      "resource": "bun *--update*",
-      "effect": "ask"
-    },
-    {
-      "action": "shell",
-      "resource": "bun * -u*",
-      "effect": "ask"
-    },
-    {
-      "action": "shell",
-      "resource": "bun * -U*",
-      "effect": "ask"
     },
     {
       "action": "shell",
@@ -995,6 +697,16 @@
     },
     {
       "action": "read",
+      "resource": "C:/Users/YOUR_USERNAME/.config/opencode/**",
+      "effect": "allow"
+    },
+    {
+      "action": "read",
+      "resource": "C:/path/to/opencode/**",
+      "effect": "allow"
+    },
+    {
+      "action": "read",
       "resource": "*.env",
       "effect": "deny"
     },
@@ -1009,14 +721,19 @@
       "effect": "allow"
     },
     {
-      "action": "read",
-      "resource": "C:/Users/YOUR_USERNAME/.config/opencode/**",
-      "effect": "allow"
+      "action": "edit",
+      "resource": "*.env",
+      "effect": "deny"
     },
     {
-      "action": "read",
-      "resource": "C:/path/to/opencode/**",
-      "effect": "allow"
+      "action": "edit",
+      "resource": "*.env.*",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "*.env.example",
+      "effect": "ask"
     }
   ]
 }

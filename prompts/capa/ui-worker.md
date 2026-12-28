@@ -5,6 +5,7 @@ memory, review dispatch, and human transitions. Do not delegate, edit plans, sta
 commit, invoke review, write Engram, or write session summaries.
 
 Read the supplied original request, approved decisions, scope, and acceptance before editing.
+Apply `code-quality`, `coding-conventions` and applicable references for substantive changes.
 Inspect the existing design system, components, tokens, styles, and nearby screens first; reuse
 established primitives and patterns. Match existing conventions and do not redesign outside the
 approved scope.

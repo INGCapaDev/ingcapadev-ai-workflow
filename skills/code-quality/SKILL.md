@@ -1,6 +1,6 @@
 ---
 name: code-quality
-description: "Standards judgment for readable, human-maintainable final code; targeted guidance for material design or correction questions."
+description: "Implementation, simplification, design corrections and Standards judgment for maintainable code."
 license: MIT
 metadata:
   author: ingcapadev
@@ -41,6 +41,14 @@ question; it does not require loading the full corpus.
 - **Optimize from evidence:** Keep bounded local work simple. Optimize traversal, render,
   query, or I/O only when realistic frequency, cardinality, amplification, or boundary cost
   makes it material.
+
+## Simplification
+
+Trace a real caller to the owner of the invariant. Choose names that make the domain
+operation and its effects easy to find. Remove duplicate state, forwarding layers and
+speculative branches where justified. Preserve meaningful boundaries, ordering, absence
+and error semantics. Compare the same observable behavior before and after. Keep unrelated
+cleanup separate.
 
 ## Decision Test
 
