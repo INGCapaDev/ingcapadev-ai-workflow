@@ -14,6 +14,7 @@ function staging(t) {
 
 // Small policy oracle for the whole-value wildcards used in this package.
 function matches(pattern, value) {
+  if (pattern.endsWith(' *') && value === pattern.slice(0, -2)) return true
   const escaped = pattern.replaceAll('.', '\\.').replaceAll('*', '.*')
   return new RegExp('^' + escaped + '$').test(value)
 }
@@ -42,7 +43,11 @@ for (const profile of ['mixed', 'go', 'openai']) {
     }
     assert.equal(permission(settings, lead, 'subagent', 'general'), 'deny')
     assert.equal(permission(settings, lead, 'shell', 'git push'), 'ask')
-    assert.equal(permission(settings, 'capa-worker', 'shell', 'git reset --hard'), 'ask')
+    for (const command of ['git reset --hard', 'git push', 'git commit -m change', 'gh pr merge']) {
+      assert.equal(permission(settings, 'capa-worker', 'shell', command), 'deny')
+    }
+    assert.equal(permission(settings, 'capa-worker', 'shell', 'git diff'), 'allow')
+    assert.equal(permission(settings, 'capa-worker', 'shell', 'pnpm test'), 'ask')
     for (const id of ['explore', 'capa-reviewer']) {
       for (const action of ['shell', 'edit', 'execute', 'sample_mcp_write']) {
         assert.equal(permission(settings, id, action, 'git diff'), 'deny')

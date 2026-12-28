@@ -15,6 +15,9 @@ export const profiles = {
   openai: { lead: frontier, review, worker: review, scout: 'openai/gpt-6-luna#high' },
 }
 
+const workerRestrictions = ['git add', 'git commit', 'git push', 'git reset', 'git clean',
+  'git restore', 'git checkout', 'git switch', 'git merge', 'git rebase', 'gh pr', 'gh release']
+  .map(command => rule('shell', 'deny', command + ' *'))
 const children = ['explore', 'capa-worker', 'capa-reviewer']
 const noChildren = rule('subagent', 'deny')
 const protectEnv = ['.env', '.env.*', '*/.env', '*/.env.*'].flatMap(path =>
@@ -47,7 +50,7 @@ export function config(profile = 'mixed') {
       'capa-worker': {
         mode: 'all', model: model.worker, system: system('worker'), steps: 40,
         description: 'Implement and test one scoped outcome. Select directly for routine work.',
-        permissions: [noChildren, rule('skill', 'deny'), rule('skill', 'allow', 'coding-conventions')],
+        permissions: [noChildren, ...workerRestrictions, rule('skill', 'deny'), rule('skill', 'allow', 'coding-conventions')],
       },
       'capa-reviewer': {
         mode: 'subagent', model: model.review, system: system('reviewer'), steps: 18,

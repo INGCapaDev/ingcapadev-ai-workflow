@@ -1,4 +1,4 @@
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { lstatSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { config } from './config.mjs'
@@ -9,7 +9,9 @@ const commands = ['plan', 'proceed', 'reslice', 'review']
 
 // Only package public skill documents. Never copy an entire personal config directory.
 function documents(dir) {
-  return readdirSync(join(root, dir), { withFileTypes: true }).flatMap(entry => {
+  const folder = join(root, dir)
+  if (lstatSync(folder).isSymbolicLink()) throw Error('Unexpected link: ' + dir)
+  return readdirSync(folder, { withFileTypes: true }).flatMap(entry => {
     const path = join(dir, entry.name)
     if (entry.name.startsWith('.')) return []
     if (entry.isSymbolicLink()) throw Error('Unexpected link: ' + path)
@@ -26,7 +28,11 @@ export function pack(destination, profile, extras = false) {
     ...skills.flatMap(name => documents(join('skills', name))),
     ...names.map(name => join('commands', name + '.md')),
   ]
-  const contents = files.map(path => [path, readFileSync(join(root, path))])
+  const contents = files.map(path => {
+    const source = join(root, path)
+    if (!lstatSync(source).isFile()) throw Error('Unexpected file: ' + path)
+    return [path, readFileSync(source)]
+  })
   mkdirSync(destination) // Exclusive creation protects existing installations.
   for (const [path, content] of contents) {
     const target = join(destination, path)

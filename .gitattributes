@@ -1,0 +1,4 @@
+# Keep prompt budgets and skill frontmatter stable on Windows and Unix.
+*.md text eol=lf
+*.mjs text eol=lf
+*.yml text eol=lf
