@@ -10,6 +10,24 @@ The example uses `C:/Program Files/Git/bin/bash.exe`. On Windows, use Git Bash f
 
 Replace the `YOUR_USERNAME` and `C:/path/to/opencode` permission-path placeholders with intentional locations. Preserve the agent IDs, task allowlist, and reviewer/checker restrictions when merging. Global and project configuration can combine; review your effective setup rather than treating the example as an access-control guarantee.
 
+## Agents and roles
+
+`ingcapa-dev-orchestrator` coordinates the work, keeps material decisions with you and
+delegates bounded tasks:
+
+- `capa-worker` implements scoped code changes. `capa-ui` handles interface work when installed.
+- `capa-reviewer` is dispatched only through `/review`, using one fresh read-only session per
+  requested axis.
+- `sub-verify` gathers read-only evidence on request; it does not replace review.
+- Native `explore` investigates read-only, while `general` handles bounded operational work
+  within its permissions.
+- Use `swarm` for independent research when competing evidence could change a decision.
+  Research does not authorize parallel writes; one writer remains the default.
+
+OpenCode's native `Build`, `Plan`, `Explore` and `General` agents keep their own prompts.
+Capa custom prompts define its roles; switching model profiles changes only managed agent
+routes.
+
 ## Agent upgrade
 
 Back up the local setup. Replace `sub-review-standards` and `sub-review-plan` and their

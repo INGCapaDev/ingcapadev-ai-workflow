@@ -93,7 +93,8 @@ To adopt the backlog in a project — including for coworkers without this workf
 
 - [`AGENTS.md`](AGENTS.md): shared engineering, authorization and memory preferences. The orchestrator owns delegation and skill routing.
 - [`opencode.example.json`](opencode.example.json): Capa and its helpers, prompts included ([`prompts/capa/orchestrator.md`](prompts/capa/orchestrator.md)). Start from the example, then make it yours.
-- [`skills/planning/`](skills/planning/), [`skills/review/`](skills/review/), and [`skills/improve-ai/`](skills/improve-ai/): how planning, review, and self-improvement work. [`docs/configuration.md`](docs/configuration.md) covers setup details and permission boundaries.
+- [`docs/configuration.md`](docs/configuration.md#agents-and-roles) explains agent roles, delegation, model profiles and permission boundaries.
+- [`skills/planning/`](skills/planning/), [`skills/swarm/`](skills/swarm/), [`skills/review/`](skills/review/), and [`skills/improve-ai/`](skills/improve-ai/): how planning, bounded research, independent review, and self-improvement work.
 - [`skills/pr/`](skills/pr/) supports preparation, visual explanations and separately requested monitoring. Copy the whole directory to install it.
 
 Your plan lives in `PLAN.md`; Git holds the code. When enabled, Engram remembers accepted decisions across sessions instead of duplicating the plan.
@@ -102,6 +103,8 @@ Your plan lives in `PLAN.md`; Git holds the code. When enabled, Engram remembers
 
 - [Matt Pocock / AI Hero](https://github.com/mattpocock/skills): composable skills and agent-facing authoring.
 - [Alan Buscaglia / Gentleman Programming](https://github.com/Gentleman-Programming/gentle-ai): orchestration, fresh-context delegation, and memory patterns.
+- [Dax Raad, Kit Langton & joshp123](https://github.com/joshp123/jjpstack): parallel research and agent-collaboration principles adapted for the `swarm` skill.
+- [Anomaly / OpenCode](https://github.com/anomalyco/opencode): the agent runtime, native agents, and model-routing patterns Capa builds on.
 - [Dex Horthy / HumanLayer](https://github.com/humanlayer/skills): the PR skill's visual-summary guidance. See its [provenance](skills/pr/CREDITS.md).
 
 ## License
