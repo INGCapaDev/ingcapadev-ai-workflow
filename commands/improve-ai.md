@@ -3,6 +3,6 @@ description: Discover evidence-backed AI workflow improvements
 agent: ingcapa-dev-orchestrator
 ---
 
-Load `skills/improve-ai/SKILL.md` and follow it.
+Load the `improve-ai` skill. /improve-ai — Start with a read-only retrospective.
 
-Focus or examples: $ARGUMENTS
+$ARGUMENTS

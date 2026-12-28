@@ -3,6 +3,6 @@ description: Discuss design and propose an approval-gated plan
 agent: ingcapa-dev-orchestrator
 ---
 
-Load `skills/planning/SKILL.md` and follow it, including its approval and persistence gates.
+Load the `planning` skill. /plan — Propose an inline plan read-only.
 
-Request: $ARGUMENTS
+$ARGUMENTS

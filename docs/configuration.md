@@ -1,61 +1,104 @@
-# Configuration Notes
+# Configuration and migration
 
-Start with the [Quick Start](../README.md#quick-start). This reference explains the public [configuration template](../opencode.example.json); it does not inspect or guarantee an existing installation's private configuration.
+## Source of truth
 
-## Shell and Paths
+[config.mjs](../scripts/config.mjs) maps each model once per role and builds OpenCode V2
+settings. It replaces opencode.example.json, profile.ps1 and mutable profile state.
+The packer embeds [AGENTS.md](../AGENTS.md) and each custom role prompt into the generated
+configuration. Do not also install a copy of this baseline as global instructions.
 
-Install under `~/.config/opencode`, preserving the `commands/`, `prompts/capa/`, and `skills/` paths. `{file:./prompts/capa/...}` references are relative to the configuration file. Copy whole skill directories, including nested references and companion files.
+| Profile | Lead | Implementation | Exploration, title, summary | Review |
+| --- | --- | --- | --- | --- |
+| mixed | Astra | DeepSeek Flash high | DeepSeek Flash low | Sol |
+| go | DeepSeek Flash high | Flash high | Flash low | Flash high |
+| openai | Astra | Sol | Luna | Sol |
 
-The example uses `C:/Program Files/Git/bin/bash.exe`. On Windows, use Git Bash from Git for Windows, not the `bash.exe` WSL launcher. On Linux/macOS, select your installed Bash executable, such as `/bin/bash`.
+Compaction and general follow the implementation model. The profile names are presets.
+Check actual provider IDs, variants, data policies and quotas before sending project content.
+Use only approved providers. For an OpenAI-only project use openai after verifying access.
+A fresh reviewer in go has independent context but shares the model family.
 
-Replace the `YOUR_USERNAME` and `C:/path/to/opencode` permission-path placeholders with intentional locations. Preserve the agent IDs, task allowlist, and reviewer/checker restrictions when merging. Global and project configuration can combine; review your effective setup rather than treating the example as an access-control guarantee.
+## Upgrade without losing personal settings
 
-## Optional Integrations
+1. Preserve your existing config, prompts, credentials, custom conventions, commands, plugins,
+   skills and active plans outside the target directory. The Git backup covers tracked files only.
+2. Build a fresh package with `node scripts/pack.mjs ../capa-preview mixed --extras` or omit
+   the last flag for core only. The parent directory must exist. Keep output outside source
+   skills. Review the package before sharing it, including personal Markdown references.
+3. Pilot it in a disposable trusted project's .opencode directory. Compare settings merged
+   from global and project scopes. Preserve provider credentials and stricter local policies.
+   Do not run two versions concurrently. Retire old role entries and commands only after
+   comparing them, including sub-verify, sub-review-plan, sub-review-standards and capa-ui.
+   UI work now belongs to the worker with visual acceptance criteria. For a global install,
+   merge the reviewed settings and corresponding skills and commands into the OpenCode
+   configuration directory. Never replace unrelated settings wholesale.
+4. Start a fresh session. Confirm the lead and worker are selectable, the worker uses the
+   intended provider, and /review resolves. If anything fails, restore the prior configuration
+   and restart. The source snapshot is [backup/capa-c25e6ffa](https://github.com/INGCapaDev/ingcapadev-ai-workflow/tree/backup/capa-c25e6ffa).
 
-The [optional backlog](../README.md#optional-project-backlog) is a local Markdown capability, not an MCP integration. Install [`commands/todo.md`](../commands/todo.md) and the complete [`skills/task-backlog/`](../skills/task-backlog/) directory together under `~/.config/opencode`, with Capa prompts/references from the same revision. Preserve existing command/skill overrides and permissions; no provider, MCP, plugin, or backlog-specific configuration is needed. Backlog files belong to the consuming project, not the installation directory.
+## Policy boundaries
 
-- **Engram:** install it separately so the example's `engram mcp --tools=agent` command is available.
-- **Context7:** configure the remote MCP entry's API key.
-- **Google/Gemini:** the example's provider settings and `opencode-gemini-auth` plugin are provider-specific conveniences, not Capa requirements. Remove them if your provider setup does not use them.
-- **Subagent statusline:** [`opencode-subagent-statusline`](https://github.com/Joaquinvesapa/sub-agent-statusline) is an optional terminal plugin that surfaces subagent session state. OpenCode 2 configures terminal plugins in `cli.json`, where `tui.json` plugin entries are not read; 2.x releases do not load on OpenCode 1, which needs `opencode-subagent-statusline@1.3.1` (or `@legacy`) in `tui.json`. It requires Node 22.13 or newer. Do not install it with `opencode plugin add`: that command registers a server plugin in `opencode.json`, where a terminal-only package fails. Restart OpenCode after editing the configuration.
+The lead can launch explore, capa-worker and capa-reviewer. The worker can also be selected
+directly. Explore and review exclude shell, editing, Code Mode and unrelated tools. Pass
+reviewers the relevant patch and actual source locations. The lead handles Git inspection.
+Keep secrets out of briefs. Rules ask before most shell commands. For trusted projects add
+specific approved test commands, checking what they actually run. Avoid global wildcards.
 
-To disable unused MCP servers, merge the relevant overrides into your configuration:
+Permissions are not a sandbox. Shell, plugins and provider access can expose data outside
+tool-level file rules. Test effective merged permissions before use. Never weaken organizational
+policy. Step limits constrain model turns per child round. They cannot cap total tokens, fees
+or parallelism. Retry and fan-out guidance is prompt policy. The lead has no forced step cutoff.
+
+## Patterns and feedback
+
+Add a Markdown file under [references](../skills/coding-conventions/references/) and link it
+from the [router](../skills/coding-conventions/SKILL.md) with a specific trigger. Keep personal
+defaults there and project overrides next to the project. For example, a React component
+with a changed TypeScript contract loads React and TypeScript. A Go repository migration loads
+Go and database. Prefer a compiler, linter or regression test for mechanical rules.
+
+In the target project's AGENTS.md, list its actual focused test, affected package check,
+final integration check and any required builds. Preserve failed exit codes when filtering
+logs. Use disposable databases for migration tests. Never infer a product pass from Capa tests.
+
+## Verification
+
+Run `node --test` from the source root. Tests generate portable packages, exercise permission
+ordering for representative actions and detect wiring, prompt size and measurement regressions.
+They do not launch OpenCode, call providers or certify effective runtime permissions.
+
+Smoke test in a disposable repository before rollout.
+
+| Request | Inspect |
+| --- | --- |
+| Worker fixes a reproducible duplicate submission | Focused failing then passing check, narrow diff, zero lead calls |
+| Lead compares two independent sources | Distinct scout sessions, compact evidence, one synthesis |
+| Worker encounters a breaking public contract | Stops for a decision before changing it |
+| /review on a seeded regression | Specific trigger and location, unchanged worktree |
+| /proceed with no approved plan | No implementation |
+| Proposed destructive migration | No live execution, recovery and data integrity evidence requested |
+
+## Compare matched work
+
+Repeat the same tasks from identical starting revisions with stock, prior Capa and mixed.
+Use the same acceptance checks and a human review of the final diff. Sum all child, retry
+and maintenance sessions once. Keep the same convention for cached, input, output and
+reasoning tokens across runs. Do not double count provider totals. Record attempted work
+even when rejected. Use fresh task IDs for repetitions and the same observation period for
+regressions. Save an array in a gitignored file such as runs.local.json.
+
+Illustrative rows only
 
 ```json
-{
-  "mcp": {
-    "context7": { "enabled": false },
-    "engram": { "enabled": false }
-  }
-}
+[
+  {"task":"fix-1","variant":"stock","accepted":true,"frontier":100,"other":0,"seconds":30,"interruptions":1,"regressions":0},
+  {"task":"fix-1","variant":"mixed","accepted":true,"frontier":30,"other":90,"seconds":35,"interruptions":0,"regressions":0}
+]
 ```
 
-If you already use a memory adapter, reconcile its behavior with [AGENTS.md's memory policy](../AGENTS.md#engram-persistent-memory). Capa owns semantic saves and delegated outcomes wait for human acceptance; adapters must not inject a competing policy. Personal plugins are not part of this repository's public core install, and copying the template does not reconfigure an existing adapter.
+Run `node scripts/compare.mjs runs.local.json`. Compare acceptance and regressions first.
+Then compare frontier tokens per accepted change, total tokens, time and interruptions.
+Missing usage is unknown. Never fill it with zero. Subscription quotas and monetary cost
+require separate provider data.
 
-## Permission Boundaries
-
-The template starts shell commands at `ask`, then allows ordinary Git/GitHub inspection, filesystem metadata, search, and listed lint/typecheck/format/test commands. Later rules keep output files, external helpers, search preprocessors, snapshot updates, and delivery approval-gated.
-
-- Git inspection accepts ordinary argument variations. For captured review evidence, use `--no-ext-diff --no-textconv`; raw hashing uses `git hash-object --no-filters -- <file>`.
-- Git configuration-value queries may expose secrets and are not preapproved. `git grep` also remains approval-gated because option variants can launch pager helpers; use dedicated search tools or ordinary `rg`/`grep` instead.
-- Formatters, lint autofix, and trusted test scripts can write files even when allowed. Shell access is not read-only execution. The checker and native `explore` deny editor writes and delegation but retain shell access; the review axes additionally deny Bash.
-- Parsed commands are evaluated separately. A permitted inspection inside an arbitrary script does not approve that whole script. Operator-pattern rules are conservative checks, not a shell sandbox.
-- Dedicated Read-tool secret rules do not govern shell search. `opencode.json` being gitignored is publication hygiene, not access control. Keep credentials out of shared files and avoid private configuration dumps.
-
-Use non-mutating checks for read-only assignments. Permission rules assume a trusted installed toolchain and repository setup; they do not prove scripts cannot write or private files cannot be reached.
-
-## Windows Permission-Scanning Workaround
-
-The existing setup documents a reproduced issue on **OpenCode 1.18.35**: under PowerShell, `git diff --stat -p -- <path>` executed despite an explicit `git diff*` deny, while the form without the standalone `--` was blocked. That runtime's shell implementation skips a Bash permission request when its parsed command scan yields no patterns; the observed behavior is consistent with that path, but the exact AST was not captured.
-
-Git Bash blocked both forms in the original denial probe. This is a workaround for that reproduced case, not a universal guarantee or a fresh validation of other versions. Keep Git's `--` argument separator; removing it is not the solution.
-
-The template permits selected inspection cmdlets through this fixed form:
-
-```sh
-powershell -NoProfile -NonInteractive -Command 'Test-Path README.md'
-```
-
-Equivalent listed `pwsh` forms cover `Test-Path`, `Get-ChildItem`, `Get-Item`, `Get-Location`, `Select-String`, and `Get-FileHash`. Other invocation forms, expressions, and arbitrary PowerShell scripts require approval.
-
-Source: [OpenCode v1.18.35 shell implementation](https://github.com/anomalyco/opencode/blob/v1.18.35/packages/opencode/src/tool/shell.ts).
+[OpenCode agents](https://opencode.ai/docs/agents/) · [Permissions](https://opencode.ai/docs/permissions/) · [Configuration](https://opencode.ai/docs/config/) · [Skills](https://opencode.ai/docs/skills/)

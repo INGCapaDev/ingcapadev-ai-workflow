@@ -62,3 +62,11 @@ TODO.md
 !/commands/todo.md
 refactor-plan/
 /inspiration/
+
+# Generated packages and local measurements
+.opencode/
+.capa-*/
+.codex/
+opencode.jsonc
+.env.*
+*.local.json

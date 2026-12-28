@@ -3,6 +3,6 @@ description: Compare alternative task groupings read-only
 agent: ingcapa-dev-orchestrator
 ---
 
-Load `skills/planning/SKILL.md` and follow `references/reslice.md` for read-only regrouping.
+Load the `planning` skill. /reslice — Compare alternate groupings read-only.
 
-Target or focus: $ARGUMENTS
+$ARGUMENTS

@@ -1,43 +1,14 @@
 ---
 name: coding-conventions
-description: Routes substantive code implementation, Standards judgment, and task-critical design or correction questions to applicable project, TypeScript, React, Hono, Go, or architecture conventions.
+description: Select project and language patterns for substantive changes and reviews.
 ---
 
-# Coding Conventions
+Use local project guidance first. Follow the links relative to this skill only for affected
+behavior. Combine references when contracts overlap. Reuse loaded guidance.
 
-This is a convention router, not a second code-quality guide. Writers load applicable references
-before substantive code changes; Standards loads them alongside code-quality. Follow project
-instructions and nearby sound patterns first; all explicit project conventions remain binding.
-
-## Applicability
-
-Route by the actual change and affected contracts, not the file extension. Wording-only edits,
-mechanical renames, and deletion of confirmed unused code normally need no additional load. If
-inspection reveals changes to behavior, types, public contracts, effects, or structure, load the
-relevant guidance before implementing that part. Authoring guidance still governs agent-facing
-instructions.
-
-Read this router and the smallest applicable set below. Reuse guidance already loaded while its
-applicability remains unchanged; reassess when the task or affected boundary changes. Do not
-load every reference as a checklist.
-
-## Precedence
-
-System instructions and the explicit user request, then AGENTS, then project-local guidance and
-the approved plan, then these references, then ecosystem defaults.
-
-## References
-
-- [TypeScript](references/typescript.md) — substantive TypeScript behavior, types, contracts,
-  or boundary validation.
-- [React](references/react.md) — component behavior, props, state, hooks, or rendering; add
-  TypeScript when applicable.
-- [Hono](references/hono.md) — Hono route registration, handlers, or middleware; add TypeScript
-  when applicable.
-- [Go](references/go.md) — substantive Go implementation.
-- [Architecture](references/architecture.md) — adding or reshaping responsibilities,
-  module/component structure, contracts, dependencies, or ownership boundaries, not merely
-  editing logic inside an existing module.
-
-Use the smallest relevant set. Project-local rules override these references; do not load
-unrelated conventions.
+- [TypeScript](references/typescript.md) for types, narrowing and validation.
+- [React](references/react.md) for rendering, hooks, state and interaction.
+- [Go](references/go.md) for Go implementation and tests.
+- [Hono](references/hono.md) for routing and middleware.
+- [Architecture](references/architecture.md) for changed ownership or module contracts.
+- [Database](references/database.md) for persistence, migrations, concurrency and data integrity.

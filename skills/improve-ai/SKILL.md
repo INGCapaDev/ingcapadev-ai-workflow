@@ -68,6 +68,6 @@ both. Without authorization, stop at the proposals or selected candidate.
 
 After selection and authorization, return to normal Capa routing: small understood corrections
 proceed directly with focused validation and reporting; substantial changes or unresolved
-design invoke `skills/planning/SKILL.md` and its approval gates. An improvement does not
+design invoke the `planning` skill and its approval gates. An improvement does not
 automatically need a persisted plan. Implementation permission does not authorize commits,
 delivery, or scope expansion.
