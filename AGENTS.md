@@ -17,6 +17,7 @@
 - Agree on meaningful API, domain, ownership and structural choices before coding; settle routine details within the agreed design.
 - Verify changed behavior at its real boundary with the narrowest relevant check; recheck the integrated revision and required project checks before delivery, preserving exit status and distinguishing inspection from runtime proof.
 - Extend tests only for a concrete regression or invariant; run builds only when needed. Before handoff, reconcile the attributable diff and remove unjustified abstractions, duplication, unrelated work and temporary artifacts.
+- Load `agents-md-authoring` when creating, auditing or trimming repository `AGENTS.md` files.
 - Suggest a concise Conventional Commits message after implementation unless committed.
 
 ## Engram Persistent Memory
