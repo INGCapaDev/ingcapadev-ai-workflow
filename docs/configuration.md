@@ -8,17 +8,16 @@ Install under `~/.config/opencode`, preserving the `commands/`, `prompts/capa/`,
 
 The example uses `C:/Program Files/Git/bin/bash.exe`. On Windows, use Git Bash from Git for Windows, not the `bash.exe` WSL launcher. On Linux/macOS, select your installed Bash executable, such as `/bin/bash`.
 
-Replace the `YOUR_USERNAME` and `C:/path/to/opencode` permission-path placeholders with intentional locations. Preserve the agent IDs, task allowlist, and reviewer/checker restrictions when merging. Global and project configuration can combine; review your effective setup rather than treating the example as an access-control guarantee.
+Replace the `YOUR_USERNAME` and `C:/path/to/opencode` permission-path placeholders with intentional locations. Preserve the agent IDs, task allowlist, and reviewer restrictions when merging. Global and project configuration can combine; review your effective setup rather than treating the example as an access-control guarantee.
 
 ## Agents and roles
 
 `ingcapa-dev-orchestrator` coordinates the work, keeps material decisions with you and
-delegates bounded tasks:
+delegates bounded tasks to the other two Capa roles:
 
-- `capa-worker` implements scoped code changes. `capa-ui` handles interface work when installed.
+- `capa-worker` implements scoped code changes and corrections.
 - `capa-reviewer` is dispatched only through the `review` skill on explicit request or approved
   recommendation, using one fresh read-only session per requested axis.
-- `sub-verify` gathers read-only evidence on request; it does not replace review.
 - Native `explore` investigates read-only, while `general` handles bounded operational work
   within its permissions.
 - Use `swarm` for independent research when competing evidence could change a decision.
@@ -45,7 +44,7 @@ On [OpenCode 2.6.7](https://github.com/anomalyco/opencode/tree/v2.6.7/packages/c
 provider base and skip model optimization. Only Capa roles use custom prompts to enforce
 their assignments. Build, Plan, Explore and General retain their upstream prompts.
 The same reviewer runs in separate fresh sessions against one frozen input when both axes
-are requested. `sub-verify` retains approved command execution for independent evidence.
+are requested.
 
 For new children `tool/plugin/subagent.ts` uses an explicit override, configured agent
 model, then parent model in that order. Reserve overrides for explicit model requests.
@@ -89,8 +88,9 @@ When models already match, the selector skips the config write and reload. A rel
 does not undo a successful write; check `list` and use `/reload` if needed.
 
 If validation fails, check that every profile names the same agents and each exists in
-`opencode.json`. For older installations, merge `capa-ui`, its prompt and the orchestrator's
-specific delegation allowance from the example. The UI worker cannot delegate further.
+`opencode.json`. For older installations, remove `capa-ui` and `sub-verify` agent entries, prompts
+and delegation allowances; the roster is `ingcapa-dev-orchestrator`, `capa-worker` and
+`capa-reviewer`.
 If a config write fails after switching, the selector attempts to restore the previous
 manifest. After interruption or rollback failure, inspect `list` and the manifest diff before
 choosing whether to `sync` or reselect a profile. Never publish private config or credentials.
@@ -138,7 +138,7 @@ or assume a matching command limits the working directory, subprocesses or file 
 
 - Git inspection accepts ordinary argument variations. For captured review evidence, use `--no-ext-diff --no-textconv`; raw hashing uses `git hash-object --no-filters -- <file>`.
 - Git configuration-value queries may expose secrets and are not preapproved. `git grep` also remains approval-gated because option variants can launch pager helpers; use dedicated search tools or ordinary `rg`/`grep` instead.
-- Formatters, lint autofix and tests can write files. The checker denies editor writes and delegation. Explore also denies shell. Explore and the reviewer can read `.env.example` templates; keep them free of secrets.
+- Formatters, lint autofix and tests can write files. The reviewer denies writes and delegation. Explore also denies shell. Explore and the reviewer can read `.env.example` templates; keep them free of secrets.
 - Supply frozen inputs directly to the reviewer. Its rules allow skills, deny `.env` files and variants except the template, block `*opencode.json*` and ask for other reads. Inspect requested paths before approval; filenames alone cannot identify secrets.
 - Parsed commands are evaluated separately. A permitted inspection inside an arbitrary script does not approve that whole script. Operator-pattern rules are conservative checks, not a shell sandbox.
 - Dedicated Read-tool secret rules do not govern shell search. `opencode.json` being gitignored is publication hygiene, not access control. Keep credentials out of shared files and avoid private configuration dumps.

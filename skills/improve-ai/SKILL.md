@@ -1,73 +1,36 @@
 ---
 name: improve-ai
-description: "Use for /improve-ai or explicit requests to improve the AI workflow or assistant behavior, or learn from session feedback and errors. Provides an evidence-backed, read-only retrospective before authorized changes."
+description: "Run /improve-ai read-only retrospectives and propose evidence-backed workflow improvements."
 ---
 
 # Improve AI Retrospective
 
-Both `/improve-ai` and equivalent natural-language requests reach this lazy retrospective owned
-by Capa. Discovery is read-only: it never changes code, prompts, skills, plans, commits, or
-Engram. Inspect available session evidence by default; use supplied focus or examples when
-present.
+Read-only retrospective owned by Capa: `/improve-ai` and equivalent requests never change code,
+prompts, skills, plans, commits or Engram. Inspect session evidence or supplied focus, separating
+observation, interpretation and uncertainty; missing history stays missing and repository facts
+corroborate but never reconstruct. Work directly, or use one fresh native `explore` per bounded
+read-only assignment.
 
-## 1. Establish evidence
+## Owner and smallest correction
 
-Use conversation context, explicit user input, relevant accepted durable knowledge, and
-read-only repository corroboration. Separate observation from interpretation and uncertainty.
-Missing conversation, response, tool-error history, or telemetry stays missing; repository facts
-can corroborate a problem but cannot reconstruct an unseen event.
+Group repeated symptoms by root cause and owner; test whether guidance is missing, unclear,
+undiscoverable or unfollowed, and fix the most deterministic owner first:
 
-Inspect facts before asking questions. Work directly unless distributed corroboration is useful;
-then use at most one fresh native `explore` per bounded assignment, read-only and returning
-attributable evidence. Use existing capabilities without adding an actor or telemetry path.
+- implementation bugs -> code and verification; detectable mechanical violations -> existing
+  lint, types, tests or a focused deterministic check before prompt prose;
+- missing conventions -> owning quality guidance; silent API choices -> planning/design; workflow
+  friction -> owning workflow, prompt, config or tool; undiscoverable knowledge -> pointer;
+- isolated mistakes with adequate guidance, fixed issues or thin evidence -> correction or nothing.
 
-**Done when:** each candidate problem has attributable evidence or an explicit evidence gap.
+Keep changes project-local unless cross-project evidence or explicit scope direction supports
+shared guidance; evidence supports proposals, not permission. Judge benefit by useful results,
+correction churn, latency and review burden, not prompt size or call counts.
 
-## 2. Find the owner and smallest correction
+## Propose, then route
 
-Consider feedback, failures, corrective rework, and successful reusable patterns where evidence
-supports a lesson. Group repeated symptoms by likely root cause and owning authority, preserving
-their evidence. Decide whether guidance is missing, unclear, undiscoverable, or unfollowed
-before proposing another rule.
-
-- An ordinary implementation bug belongs in code and appropriate verification.
-- A reliably detectable mechanical violation belongs in existing lint, types, tests, or a
-  focused deterministic check.
-- A genuine missing convention belongs in the owning quality or convention guidance;
-  undiscoverable knowledge may need a navigation pointer or clearer documentation.
-- Silent meaningful API choices belong in planning/design interaction; repeated workflow or tool
-  friction belongs in the owning workflow, prompt, configuration, or tool.
-- An isolated model mistake with adequate guidance may need only correction of the immediate
-  result. Adequate guidance, an already-fixed issue, or insufficient evidence can justify no
-  change.
-
-Prefer precise corrections, clearer loading, or removal of unnecessary machinery over more
-policy. Keep one authoritative owner rather than copying guidance across commands and prompts.
-Judge benefit by useful results, correction churn, latency, and human review burden, not prompt
-size or agent-call counts alone.
-
-Keep project-specific changes project-local. Propose shared guidance only with cross-project
-evidence or explicit direction for that scope; one bad generation justifies no global promotion.
-Evidence supports a proposal, not permission to edit shared sources.
-
-**Done when:** every proposed improvement identifies a supported cause, authority, minimal
-correction, expected benefit, and material tradeoff or verification need; unsupported ideas are
-rejected.
-
-## 3. Propose, then route
-
-Report inline and proportionally: for worthwhile candidates, give the observation or evidence,
-likely cause and uncertainty, owner and smallest change, expected benefit, and important
-tradeoff or validation implication. A clear no-change outcome is valid. Ask only unresolved
-material questions about evidence, behavior, ownership, scope, or validation, then stop for the
-answer.
-
-Interest or candidate selection alone does not authorize mutation. Obtain both selection and
-explicit implementation authorization for the intended scope; one clear instruction may provide
-both. Without authorization, stop at the proposals or selected candidate.
-
-After selection and authorization, return to normal Capa routing: small understood corrections
-proceed directly with focused validation and reporting; substantial changes or unresolved
-design invoke `skills/planning/SKILL.md` and its approval gates. An improvement does not
-automatically need a persisted plan. Implementation permission does not authorize commits,
-delivery, or scope expansion.
+Report inline: evidence, cause and uncertainty, owner and smallest change, expected benefit,
+tradeoff or validation need; no-change is valid. Ask only unresolved material questions, then
+stop. Selection authorizes nothing: obtain selection and explicit implementation authorization,
+or stop at the proposal. Authorized small corrections proceed directly with focused validation;
+substantial changes or unresolved design invoke `skills/planning/SKILL.md`. Implementation
+permission never authorizes commits, delivery or scope expansion.

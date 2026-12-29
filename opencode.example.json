@@ -47,16 +47,6 @@
         },
         {
           "action": "subagent",
-          "resource": "capa-ui",
-          "effect": "allow"
-        },
-        {
-          "action": "subagent",
-          "resource": "sub-verify",
-          "effect": "allow"
-        },
-        {
-          "action": "subagent",
           "resource": "capa-reviewer",
           "effect": "allow"
         }
@@ -68,37 +58,6 @@
       "model": "opencode-go/deepseek-v4.1-flash#high",
       "system": "{file:./prompts/capa/worker.md}",
       "permissions": [
-        {
-          "action": "subagent",
-          "resource": "*",
-          "effect": "deny"
-        }
-      ]
-    },
-    "capa-ui": {
-      "description": "Bounded UI implementation worker",
-      "mode": "subagent",
-      "model": "openai/gpt-6.3-astra#medium",
-      "system": "{file:./prompts/capa/ui-worker.md}",
-      "permissions": [
-        {
-          "action": "subagent",
-          "resource": "*",
-          "effect": "deny"
-        }
-      ]
-    },
-    "sub-verify": {
-      "description": "Optional read-only Capa checker",
-      "mode": "subagent",
-      "model": "openai/gpt-6.2-sol#medium",
-      "system": "{file:./prompts/capa/checker.md}",
-      "permissions": [
-        {
-          "action": "edit",
-          "resource": "*",
-          "effect": "deny"
-        },
         {
           "action": "subagent",
           "resource": "*",

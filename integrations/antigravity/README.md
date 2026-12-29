@@ -11,9 +11,7 @@ Antigravity-specific layer in this directory.
 | `GEMINI.md` | `~/.gemini/GEMINI.md` | Thin Antigravity-only layer over the shared baseline |
 | `agents/capa.md` | `~/.gemini/config/agents/capa.md` | Primary Capa orchestrator |
 | `agents/capa-worker.md` | `~/.gemini/config/agents/capa-worker.md` | Bounded implementation worker |
-| `agents/capa-ui.md` | `~/.gemini/config/agents/capa-ui.md` | Bounded UI worker |
 | `agents/capa-reviewer.md` | `~/.gemini/config/agents/capa-reviewer.md` | Read-only independent reviewer |
-| `agents/sub-verify.md` | `~/.gemini/config/agents/sub-verify.md` | Read-only evidence checker |
 | `mcp_config.example.json` | `~/.gemini/config/mcp_config.json` | Private MCP template; copy and keep the real file out of Git |
 
 Shared pieces owned outside this directory:
@@ -66,9 +64,8 @@ agent is not listed.
   controls the primary route; do not pin provider/model strings. Custom agents use only the
   Antigravity tiers declared in their agent files.
 - `capa` routes work and gates; the shared [`skills/orchestration/SKILL.md`](../../skills/orchestration/SKILL.md)
-  owns delegation, correction, findings and integration procedure. `capa-worker` and `capa-ui`
-  handle bounded implementation, `capa-reviewer` reviews one frozen read-only axis, and
-  `sub-verify` gathers evidence on request.
+  owns delegation, correction, findings and integration procedure. `capa-worker` handles bounded
+  implementation and `capa-reviewer` reviews one frozen read-only axis.
 - Prefer the native `research` subagent for read-only discovery and `browser` for real UI
   checks before custom tooling. Native subagents run in the background with isolated context;
   keep one writer per surface and require approval for parallel writes.
@@ -106,9 +103,9 @@ OpenCode profile inspection and changes.
 - **Sessions and surfaces:** Desktop and CLI share customization (`~/.gemini/config`, `AGENTS.md`,
   `GEMINI.md`, MCP) but conversation sessions do not transfer between surfaces; CLI
   conversations resume only with `--conversation <conversation_id>`.
-- **Permissions:** `tools` allowlists and `commandExecutionPolicy: sandbox` narrow reviewer and
-  checker behavior; Antigravity hooks are fail-open and are not a security gate. Shell commands
-  remain trusted execution, so review them before approving.
+- **Permissions:** `tools` allowlists and `commandExecutionPolicy: sandbox` narrow reviewer
+  behavior; Antigravity hooks are fail-open and are not a security gate. Shell commands remain
+  trusted execution, so review them before approving.
 - **Memory capture:** OpenCode's Engram plugin has no Antigravity equivalent; persistence relies
   on the agent following the shared Engram policy, so saves are explicit.
 - **Credentials:** keep `mcp_config.json`, tokens, `settings.json` and session state private;

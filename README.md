@@ -21,9 +21,9 @@ A human-in-the-loop development workflow for [OpenCode](https://opencode.ai). Ca
 2. **Back up and merge your OpenCode setup.** Install the following into `~/.config/opencode` (`%USERPROFILE%\.config\opencode` on Windows), preserving their relative paths:
 
    - [`AGENTS.md`](AGENTS.md): merge the baseline with your existing instructions.
-   - The five core development commands in [`commands/`](commands/): `plan.md`, `proceed.md`, `review.md`, `reslice.md`, and `improve-ai.md`.
+   - The four core development commands in [`commands/`](commands/): `plan.md`, `proceed.md`, `review.md`, and `improve-ai.md`.
    - [`prompts/capa/`](prompts/capa/): all role prompts and their references.
-   - These complete skill directories: [`orchestration`](skills/orchestration/), [`planning`](skills/planning/), [`review`](skills/review/), [`swarm`](skills/swarm/), [`improve-ai`](skills/improve-ai/), [`code-quality`](skills/code-quality/), [`coding-conventions`](skills/coding-conventions/), [`conventional-commits`](skills/conventional-commits/), and [`writing-for-agents`](skills/writing-for-agents/).
+   - These complete skill directories: [`orchestration`](skills/orchestration/), [`planning`](skills/planning/), [`review`](skills/review/), [`swarm`](skills/swarm/), [`improve-ai`](skills/improve-ai/), [`code-quality`](skills/code-quality/), [`coding-conventions`](skills/coding-conventions/), and [`writing-for-agents`](skills/writing-for-agents/).
 
    Copy each skill's references and companion files, not just `SKILL.md`. Keep `prompts/` and `skills/` together so their canonical targets share a parent: Capa resolves `prompts/capa/references/*.md` from that canonical installation root, not the application cwd. Preserve personal commands, skills, plugins, and credentials. Never copy a `PLAN.md` — those are per-project work notes, not install files. Use prompts, skills, and configuration from the same revision.
 
@@ -63,7 +63,6 @@ For work with meaningful decisions:
 | `/plan <request>` | Discuss design and propose an approval-gated plan |
 | `/proceed` | Execute one planned task, then stop for your decision |
 | `/review [ref]` | Read-only second opinion on current work, or changes since a commit |
-| `/reslice [focus]` | Compare alternative task groupings without changing the saved plan or code |
 | `/improve-ai [focus]` | Inspect session evidence and propose workflow improvements without implementing them |
 
 **Verification and review are different.** Checks and inspection show the change works. `/review` gives a second opinion from a fresh perspective, against quality standards, your plan, or both. Either way, you inspect the result before anything is accepted — that checkpoint is always yours.
@@ -92,7 +91,7 @@ To adopt the backlog in a project — including for coworkers without this workf
 ## Customize and Understand the System
 
 - [`AGENTS.md`](AGENTS.md): shared engineering, authorization and memory preferences. The orchestrator owns delegation and skill routing.
-- [`opencode.example.json`](opencode.example.json): Capa and its helpers, prompts included ([`prompts/capa/orchestrator.md`](prompts/capa/orchestrator.md)). Start from the example, then make it yours.
+- [`opencode.example.json`](opencode.example.json): the three Capa roles (`ingcapa-dev-orchestrator`, `capa-worker`, `capa-reviewer`) and their prompts ([`prompts/capa/`](prompts/capa/)). Start from the example, then make it yours.
 - [`docs/configuration.md`](docs/configuration.md#agents-and-roles) explains agent roles, delegation, model profiles and permission boundaries.
 - [`skills/orchestration/`](skills/orchestration/SKILL.md), [`skills/planning/`](skills/planning/), [`skills/swarm/`](skills/swarm/), [`skills/review/`](skills/review/), and [`skills/improve-ai/`](skills/improve-ai/): how delegation and integration, planning, bounded research, independent review, and self-improvement work.
 - [`integrations/antigravity/`](integrations/antigravity/README.md): optional Antigravity Desktop and CLI adapter for Capa.

@@ -1,109 +1,35 @@
 ---
 name: task-backlog
-description: "Optional project backlog: use for /todo or natural-language requests to read, capture, update, link, resolve, or set up deferred work; reconcile known linked TODOs after final human acceptance of their plan."
+description: "Optional project backlog: /todo capture, update, link, resolve, setup; reconcile linked TODOs on final acceptance."
 ---
 
 # Task Backlog
 
-Maintain a human-readable, Git-shared backlog of deferred ideas, bugs, debt, improvements, and
-unresolved requirements. Items need not be implementation-ready. The project owns its files; this
-skill owns backlog procedures, not planning or execution.
+Maintain a human-readable, Git-shared backlog of deferred ideas, bugs, debt, improvements and
+unresolved requirements. Work in the active project, respecting its instructions and existing
+backlog location/format, otherwise `TODO.md`; keep planning and execution elsewhere.
 
-## 1. Locate and bound the request
-
-Work in the active project, not this skill's installation directory. Respect its instructions and
-established backlog location/format; otherwise use repository-root `TODO.md`. Interpret `/todo`
-arguments and natural-language requests the same way:
-
-| Intent | Action |
-| --- | --- |
-| `/todo` or read | Show the local backlog; if absent, report that without creating files. |
-| `add ...` | Capture explicitly requested deferred work. |
-| `update ...` | Edit the identified item or child. |
-| `link ...` | Associate the identified item with an existing plan. |
-| `done ...` | Resolve the identified item or child and reconcile its remaining scope. |
-| `setup` | Read [setup](references/setup.md) and follow it; it vendors the system into the project and is safe to rerun. |
-
-Read the relevant backlog and target context before editing. Match the target by wording, links,
-and current context; clarify material ambiguity and wait. Bare `/todo` is read-only. Reading,
-linking, and marking done authorize no implementation, plan approval, or acceptance.
-
-For add or update, check relevant entries and any known active plan for overlap; reuse the
-existing item rather than duplicate it. If the work belongs in the active plan, explain and use
-the project's plan-update authorization instead of changing its scope. Apply normal planning
-rules when the human wants to plan an item; a backlog request alone creates no `PLAN.md`.
-
-**Complete when:** intent, project, target, overlap, and permitted edit scope are established; a
-read-only request is answered without writes.
-
-## 2. Capture or maintain useful context
-
-For an explicit write request, edit only affected entries, preserving unrelated collaborators'
-edits and the project's language and format. Describe what remains and why, with useful source
-links and available context. Owner and priority are optional: retain stated or well-grounded
-importance in ordinary language; never invent them.
-
-Keep small items inline in `TODO.md`; group by module or domain, using nested checkboxes or
-related entries only when they help. No required schema, task IDs, timestamps, dependency graph,
-or checklist scaffolding.
-
-Use a detail note only when extensive context, open questions, or references impair main-backlog
-readability. Respect existing conventions; otherwise `todos/<domain>/<topic>.md`, omitting the
-domain level when unnecessary. Create only files needed for actual context. Keep a concise
-relative link in the backlog; put facts, motivation, open questions, and authoritative references
-in the note. Preserve uncertainty rather than fabricate decisions or an approved plan.
-
-When linking, verify the plan exists and the locator resolves from the backlog file. Record the
-useful reminder, remaining scope, optional ownership, and plan link. Preserve original
-requirements in the authoritative plan before removing them from an entry. The plan alone owns
-requirements, design, decisions, slices, verification, and progress; do not mirror them. An
-unapproved plan remains unapproved after linking.
-
-**Complete when:** scoped edits represent the requested pending work, links resolve, and no
-unrelated work or competing plan state was added.
-
-## 3. Resolve and reconcile linked scope
-
-Enter for explicit `done`, or after **final human acceptance** of a plan whose known backlog
-references are being reconciled. Automatic closure applies only if the project's backlog exists
-and already links to that plan; otherwise no backlog write. Intermediate slice acceptance,
-passing checks, implementation completion, and plan linking are not final acceptance. Explicit
-`done` resolves backlog scope but never supplies missing plan acceptance.
-
-Compare resolved scope with the item and related children. Remove a fully resolved standalone
-entry. For partial resolution, refocus on remaining work and retain needed links. A completed
-child may stay checked while siblings remain open when its result or references are useful.
-Remove a parent group only when all related work is resolved.
-
-Before deleting a detail file, establish that it is exclusively owned obsolete context and check
-references from other live items, plans, and project documents, including alternate locators. A
-reference shared with any live owner retains the file. Inspect affected paths; never follow a
-backlog link into deleting external, unrelated, or uncertain files. Remove only resulting empty,
-exclusively owned detail folders, not the backlog file or project documentation. If ownership or
-coverage cannot be established, retain the file and disclose why.
-
-Honor current destructive-operation authorization (ask when in doubt). Accepted completion
-permits scoped linked-item reconciliation, not blanket deletion: delete context files only with
-explicit cleanup authorization; otherwise propose the exact cleanup and wait. Ask before
-destructive or ambiguous cleanup affecting unrelated files. This is a lightweight closure
-action, not another slice, workflow stage, synchronization engine, or completion archive; Git
-keeps history.
-
-**Complete when:** resolved scope is reconciled, unresolved and related work is preserved, and
-authorized cleanup is limited to proven obsolete exclusive paths.
-
-## 4. Check and hand off
-
-Inspect the attributable diff for requested scope, preserved collaborators, accurate remaining
-work, and working links. Report changed entries and files, retained context or cleanup needing
-authorization, and meaningful uncertainty. Do not claim runtime behavior or measured savings from
-static checks.
-
-On another task, mention an out-of-scope backlog candidate only if genuinely useful and at risk
-of being forgotten, preferably in the normal handoff; keep it a suggestion until capture is
-requested, and do not interrupt the task to ask or duplicate work already in its plan. Projects
-without backlog intent or known linked closure incur no backlog discovery.
-
-**Complete when:** the human can see what changed, what remains, and any relevant limitations.
-Git operations, external trackers, and implementation remain outside backlog-write
-authorization.
+- **Intent:** `/todo` or read shows the backlog (absent: report, no files); `add`/`update` edit
+  requested entries; `link` associates an existing plan; `done` resolves and reconciles remaining
+  scope; `setup` follows [setup](references/setup.md), safe to rerun. Bare `/todo` is read-only;
+  reading, linking and marking done authorize no implementation, plan approval or acceptance.
+- **Bound and capture:** read relevant context, match by wording/links/current context, clarify
+  material ambiguity before editing. Check active entries and plans for overlap; reuse existing
+  items, use project plan-update authorization for active-plan scope, and never create `PLAN.md`
+  from a backlog request. Edit only affected entries, preserving collaborators' edits and project
+  language/format; state what remains and why with useful links. Owner/priority are optional,
+  never invented. Keep small items inline in `TODO.md`; use a detail note only for extensive
+  context (`todos/<domain>/<topic>.md`), a concise relative link and no invented decisions.
+- **Link and resolve:** verify plan locators resolve; the plan alone owns requirements, design,
+  decisions, slices, verification and progress, so preserve requirements there before removing
+  them from an entry and never mirror plan state. Resolve on explicit `done` or after final human
+  acceptance of a linked plan; intermediate acceptance, passing checks and implementation
+  completion are not final acceptance. Remove fully resolved entries, refocus partial ones,
+  retain useful completed children/links, and remove a parent only when all work resolves.
+- **Cleanup and handoff:** delete a detail file only when proven obsolete, exclusively owned and
+  unreferenced elsewhere; require explicit cleanup authorization, otherwise propose and wait.
+  Remove only resulting empty owned folders, never the backlog file or project docs. Inspect the
+  attributable diff for requested scope, preserved collaborators, remaining work and working
+  links; report changed entries/files, retained context or pending cleanup, and uncertainty
+  without claiming runtime proof. Mention out-of-scope candidates only in a useful normal handoff;
+  Git operations, external trackers and implementation stay outside backlog-write authorization.

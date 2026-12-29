@@ -1,118 +1,55 @@
 ---
 name: cross-harness-delegation
-description: "Delegate tasks between Antigravity and OpenCode when native subagents fall short; routes, continuity, fallback, guardrails."
+description: "Delegate between Antigravity and OpenCode when native subagents fall short; routes, continuity, fallback, guards."
 ---
 
 # Cross-Harness Delegation
 
-Delegate only when native subagents cannot supply needed model, context, capacity or
-independence; they stay default. This skill owns dispatch, routes, continuity, fallback and
-safeguards; Capa owns design/decisions/integration.
+Native subagents stay default; human approval covers capability and boundaries first. Send only
+approved task-local context (route, role, decisions, permissions, timeout); parent owns integration and Engram.
 
-## Dispatch
+- **Routes:** resolve roles from effective config, not assumed names. `capa-worker` implements;
+  `capa-reviewer` gives fresh read-only review; `ingcapa-dev-orchestrator` gives second opinion/
+  read-only evidence (never delegates). Antigravity `capa` inherits conversation model or
+  Orchestrator choice; custom agents use declared tiers; never pin model strings.
+  Reviewers/evidence stay read-only on frozen candidates; approvals scoped only.
 
-Delegation is opt-in: human approval covers capability/boundaries before first use; then Capa
-dispatches within policy without per-task dialog. Confirm one bounded verifiable assignment,
-real route value, known workspace/worktree ownership/authorization, fitting timeout/stopping
-condition.
-
-Send only approved task-local context; never secrets, credentials, unrelated private files or
-whole conversation. Each dispatch supplies harness/agent/route, role, objective/requirements or
-verbatim request, decisions, constraints, acceptance, workspace/worktree and edit surface,
-explicit permission scope (read-only or authorized writes), timeout/cancellation, expected
-report/verification boundary/result. Resolve sibling report contracts such as
-`prompts/capa/references/specialist-reports.md` from canonical shared root (parent of resolved
-installed `skills/`), not lexical alias; isolate writes.
-
-## Routes and roles
-
-Resolve roles from actual effective configuration, not assumed model/profile names. Inspect
-effective routes before broad discovery/dispatch; `model-profiles` owns profiles and makes no
-changes during dispatch. Antigravity `capa` inherits conversation model or Orchestrator choice;
-custom agents use declared tiers. Never pin provider/model strings.
-
-| Role | OpenCode agent |
-| --- | --- |
-| Implementation | `capa-worker` |
-| Independent review, fresh read-only | `capa-reviewer` |
-| Read-only evidence check on request/approval | `sub-verify` |
-| UI / visual fidelity | `capa-ui` |
-| Architecture/second opinion | `ingcapa-dev-orchestrator` |
-
-### Antigravity → OpenCode
-
-From target workspace:
+**Antigravity → OpenCode** from the target workspace:
 
 ```sh
 opencode run --agent <agent> --format json "<bounded task>"
-```
-
-Windows: use `opencode.cmd run ...` on `PATH` or the bundled `opencode.exe` by full path; close
-stdin (`< NUL` / `stdin=DEVNULL`). `--format json` emits NDJSON; check each record's success/tool
-errors and capture `sessionID` from the successful record in that stream. Continue same
-agent/session with JSON and task/correction:
-
-```sh
 opencode run --agent <agent> --session <sessionID> --format json "<task or correction>"
 ```
 
-Reviewers/evidence use frozen candidate or exact evidence instructions, read-only;
-`ingcapa-dev-orchestrator` forbids delegation. Scoped approvals only; no permission-bypass or
-forced auto-approval.
+Windows: use `opencode.cmd run ...` on `PATH` or bundled `opencode.exe` by full path; close
+stdin (`< NUL` / `stdin=DEVNULL`). `--format json` emits NDJSON; check per-record success/tool
+errors and capture `sessionID` from the successful record.
 
-### OpenCode → Antigravity
-
-Route to primary `capa` from target workspace:
+**OpenCode → Antigravity** routes to primary `capa` from the target workspace:
 
 ```sh
 agy --agent capa --output-format json --print-timeout 15m -p="<bounded task>"
-```
-
-Keep `-p` value last with `--output-format json`; inspect `.status`, `.response`, `.error`,
-`.conversation_id`; timeout to task, not unbounded. Continue same CLI agent:
-
-```sh
 agy --conversation <conversation_id> --agent capa --output-format json --print-timeout <duration> -p="<correction>"
 ```
 
-Desktop/CLI sessions never transfer; mark read-only advisory prompts. Antigravity keeps its
-permission mode; no permission-bypass flags.
+Keep `-p` last with `--output-format json`, bound timeout, inspect `.status`, `.response`, `.error`,
+`.conversation_id`; desktop/CLI never transfer; advisory read-only; Antigravity keeps its permission mode.
 
-## Continuity and limits
-
-Reuse a session only for correction/follow-up bound to same task, ownership, workspace, role and
-route. Capture `sessionID`/`conversation_id` only from successful response (OpenCode successful
-NDJSON record; Antigravity successful envelope), never failed/timed-out/stale run. Validate
-identity and per-dispatch scope; never widen permission scope silently—explicit authorization
-required. Reviewers fresh per axis, never inheriting another axis, writer session/reasoning.
-Missing/stale/mismatched/unsuccessful identity: don't resume; disclose lost context and, only if
-authorized, recover in new session with minimal approved context (objective,
-requirements/decisions, scope, acceptance, checks); never whole conversation/secrets; report
-loss/recovery.
-
-**Depth limit 1.** Delegated run may use own native subagents if allowed, never originating or
-another external harness. Set `CAPA_DELEGATION_DEPTH=1` when supported and state prompt
-restriction; depth >= 1 uses native tools only or returns `blocked`; no loops. One external
-writer per edit surface plus justified read-only calls; timeout/quota stops launches, terminates
-lingering processes, preserves partial output and reports.
-
-Fallbacks explicit/announced; prior approval required. Use installed selector
-(`scripts/profile.ps1` via `model-profiles`) to inspect profiles/effective routes without
-dumping private config; choose adequate available profile, no fixed names. Never change
-profiles/config during dispatch; separately authorized switch only after announcement and `list`
-check. Report failure/profile/effective routes, or `blocked` if none approved; no silent fallback
-or edit `profiles.json`/`opencode.json`.
-
-## Results and safeguards
-
-Exit codes, including 0, never prove completion. Inspect Antigravity `.status == "SUCCESS"`,
-`.error`, `.response` (approval-required calls may be soft-denied with exit 0); OpenCode NDJSON
-per-record success/tool errors, not generic result. Verify claimed files/diffs/checks/acceptance
-at actual boundary. Outcomes: `completed` (evidence), `partial` (missing proof/scope), `blocked`
-(decision/access/dependency), `failed` (contradicted/errored), `unsupported` (route/capability
-unavailable); operational state independent of review verdict/severity/human acceptance.
-
-Native subagents first; explicit read-only or authorized writes isolated in worktree preserving
-ownership; bounded timeouts/concurrency; no silent fallback, permission bypass, forced
-auto-approval or quota amplification. Parent owns integration/diffs/decisions/plans/Engram;
-child returns distilled result, never writes Engram/session summaries or raw logs unless asked.
+- **Continuity:** reuse a session only for same-task correction/follow-up with matching ownership,
+  workspace, role and route; capture `sessionID`/`conversation_id` only from success. Validate
+  identity and scope, never widen permissions silently, keep reviewers fresh per axis without
+  writer session/reasoning. Stale/unsuccessful identity: don't resume; disclose loss; recover only
+  if authorized.
+- **Depth limit 1:** delegated runs may use own native subagents if allowed, never the
+  originating or another external harness. Set `CAPA_DELEGATION_DEPTH=1` when supported and
+  state the restriction; depth >= 1 uses native tools only or returns `blocked`; no loops. One
+  external writer per edit surface; timeout/quota stops launches, terminates lingering processes,
+  preserves partial output and reports.
+- **Quota fallback:** explicit, announced, pre-approved. Use `scripts/profile.ps1` via
+  `model-profiles` to inspect profiles and routes without dumping private config; pick an
+  adequate profile, never fixed names. Never edit profiles/config during dispatch; an authorized
+  switch follows announcement and a `list` check. Report failure/profile/routes, or `blocked`.
+- **Verify results:** exit codes, even 0, prove nothing. Inspect Antigravity `.status == "SUCCESS"`,
+  `.error`, `.response` (soft denials exit 0) and OpenCode NDJSON per-record success/tool errors.
+  Verify claimed files, diffs, checks and acceptance at the boundary; outcomes `completed | partial
+  | blocked | failed | unsupported` stay separate from verdict, severity and acceptance.
