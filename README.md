@@ -23,9 +23,9 @@ A human-in-the-loop development workflow for [OpenCode](https://opencode.ai). Ca
    - [`AGENTS.md`](AGENTS.md): merge the baseline with your existing instructions.
    - The five core development commands in [`commands/`](commands/): `plan.md`, `proceed.md`, `review.md`, `reslice.md`, and `improve-ai.md`.
    - [`prompts/capa/`](prompts/capa/): all role prompts and their references.
-   - These complete skill directories: [`planning`](skills/planning/), [`review`](skills/review/), [`swarm`](skills/swarm/), [`improve-ai`](skills/improve-ai/), [`code-quality`](skills/code-quality/), [`coding-conventions`](skills/coding-conventions/), [`conventional-commits`](skills/conventional-commits/), and [`writing-for-agents`](skills/writing-for-agents/).
+   - These complete skill directories: [`orchestration`](skills/orchestration/), [`planning`](skills/planning/), [`review`](skills/review/), [`swarm`](skills/swarm/), [`improve-ai`](skills/improve-ai/), [`code-quality`](skills/code-quality/), [`coding-conventions`](skills/coding-conventions/), [`conventional-commits`](skills/conventional-commits/), and [`writing-for-agents`](skills/writing-for-agents/).
 
-   Copy each skill's references and companion files, not just `SKILL.md`. Preserve personal commands, skills, plugins, and credentials. Never copy a `PLAN.md` — those are per-project work notes, not install files. Use prompts, skills, and configuration from the same revision.
+   Copy each skill's references and companion files, not just `SKILL.md`. Keep `prompts/` and `skills/` together so their canonical targets share a parent: Capa resolves `prompts/capa/references/*.md` from that canonical installation root, not the application cwd. Preserve personal commands, skills, plugins, and credentials. Never copy a `PLAN.md` — those are per-project work notes, not install files. Use prompts, skills, and configuration from the same revision.
 
    **Optional backlog:** install [`skills/task-backlog/`](skills/task-backlog/) and [`commands/todo.md`](commands/todo.md) together, preserving those paths. No extra service, configuration entry, or project backlog file is required.
 
@@ -33,7 +33,7 @@ A human-in-the-loop development workflow for [OpenCode](https://opencode.ai). Ca
 
 3. **Configure Capa.** For a new setup, use [`opencode.example.json`](opencode.example.json) as `opencode.json`. Otherwise merge its agent definitions and permissions into your existing config.
 
-   The nine managed routes start on `mixed` (OpenAI and DeepSeek). For one provider, [select a model profile](docs/configuration.md#model-profiles): `openai` or `go` (DeepSeek via OpenCode Go). Without the selector, set each agent's model manually. Set `shell` to your Bash executable and replace path/API-key placeholders. Follow the [upgrade notes](docs/configuration.md#agent-upgrade) when merging.
+   The example starts on `mixed`. See [`scripts/profiles.json`](scripts/profiles.json) for intended routes; `profile.ps1 list` checks for local drift. [Select a model profile](docs/configuration.md#model-profiles) or set each agent's model manually. Set `shell` to your Bash executable and replace path/API-key placeholders. Follow the [upgrade notes](docs/configuration.md#agent-upgrade) when merging.
 
 4. **Authenticate and configure optional tools.** Run:
 
@@ -94,7 +94,8 @@ To adopt the backlog in a project — including for coworkers without this workf
 - [`AGENTS.md`](AGENTS.md): shared engineering, authorization and memory preferences. The orchestrator owns delegation and skill routing.
 - [`opencode.example.json`](opencode.example.json): Capa and its helpers, prompts included ([`prompts/capa/orchestrator.md`](prompts/capa/orchestrator.md)). Start from the example, then make it yours.
 - [`docs/configuration.md`](docs/configuration.md#agents-and-roles) explains agent roles, delegation, model profiles and permission boundaries.
-- [`skills/planning/`](skills/planning/), [`skills/swarm/`](skills/swarm/), [`skills/review/`](skills/review/), and [`skills/improve-ai/`](skills/improve-ai/): how planning, bounded research, independent review, and self-improvement work.
+- [`skills/orchestration/`](skills/orchestration/SKILL.md), [`skills/planning/`](skills/planning/), [`skills/swarm/`](skills/swarm/), [`skills/review/`](skills/review/), and [`skills/improve-ai/`](skills/improve-ai/): how delegation and integration, planning, bounded research, independent review, and self-improvement work.
+- [`integrations/antigravity/`](integrations/antigravity/README.md): optional Antigravity Desktop and CLI adapter for Capa.
 - [`skills/pr/`](skills/pr/) supports preparation, visual explanations and separately requested monitoring. Copy the whole directory to install it.
 
 Your plan lives in `PLAN.md`; Git holds the code. When enabled, Engram remembers accepted decisions across sessions instead of duplicating the plan.

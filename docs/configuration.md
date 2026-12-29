@@ -4,7 +4,7 @@ Start with the [Quick Start](../README.md#quick-start). This reference explains 
 
 ## Shell and Paths
 
-Install under `~/.config/opencode`, preserving the `commands/`, `prompts/capa/`, and `skills/` paths. `{file:./prompts/capa/...}` references are relative to the configuration file. Copy whole skill directories, including nested references and companion files.
+Install under `~/.config/opencode`, preserving the `commands/`, `prompts/capa/`, and `skills/` paths. Keep `prompts/` and `skills/` together so their canonical targets share the installation root; Capa resolves `prompts/capa/references/*.md` from that canonical installation root, not the application cwd. `{file:./prompts/capa/...}` references are relative to the configuration file. Copy whole skill directories, including nested references and companion files.
 
 The example uses `C:/Program Files/Git/bin/bash.exe`. On Windows, use Git Bash from Git for Windows, not the `bash.exe` WSL launcher. On Linux/macOS, select your installed Bash executable, such as `/bin/bash`.
 
@@ -16,13 +16,16 @@ Replace the `YOUR_USERNAME` and `C:/path/to/opencode` permission-path placeholde
 delegates bounded tasks:
 
 - `capa-worker` implements scoped code changes. `capa-ui` handles interface work when installed.
-- `capa-reviewer` is dispatched only through `/review`, using one fresh read-only session per
-  requested axis.
+- `capa-reviewer` is dispatched only through the `review` skill on explicit request or approved
+  recommendation, using one fresh read-only session per requested axis.
 - `sub-verify` gathers read-only evidence on request; it does not replace review.
 - Native `explore` investigates read-only, while `general` handles bounded operational work
   within its permissions.
 - Use `swarm` for independent research when competing evidence could change a decision.
-  Research does not authorize parallel writes; one writer remains the default.
+  Native independent read-only work may run in parallel; research does not authorize parallel
+  writes and one writer remains the default.
+
+Capa keeps routing and gates in its primary prompt; the shared `skills/orchestration/SKILL.md` owns delegation, correction, authorized review findings and integration procedure. Prefer delegation for broad discovery and substantive work when it is worth the handoff; cheap work stays direct and trivial work loads no orchestration procedure. Approved plan lifecycles live in `prompts/capa/references/planned-execution.md`.
 
 OpenCode's native `Build`, `Plan`, `Explore` and `General` agents keep their own prompts.
 Capa custom prompts define its roles; switching model profiles changes only managed agent
@@ -32,7 +35,7 @@ routes.
 
 Back up the local setup. Replace `sub-review-standards` and `sub-review-plan` and their
 delegation entries with `capa-reviewer` from the example. Retire the two old review prompts.
-Update prompts, skills (including `swarm`), profiles and agent rules together. Add the
+Update prompts, skills (including `swarm` and `orchestration`), profiles and agent rules together. Add the
 `general` allowance and remove old global verification wildcards. Preserve unrelated local
 agents and settings. Compare `list` and the effective agents before delegating. To roll back,
 restore the matching set together; `sync` changes models only.
@@ -65,13 +68,8 @@ pwsh -NoProfile -File $selector list
 ```
 
 `list` compares local models with `active` in [`scripts/profiles.json`](../scripts/profiles.json)
-without writing. The example starts with `mixed`. Authenticate for the models you intend to use:
-
-| Profile | Routing |
-| --- | --- |
-| `mixed` | Astra medium for lead and UI; Sol medium for review and evidence; DeepSeek Flash high for worker and General, low for Explore, title and summary |
-| `openai` | OpenAI only, including Luna for title and summary |
-| `go` | DeepSeek only, through OpenCode Go |
+without writing. That manifest and the effective configuration define each profile's model
+assignments; the example starts with `mixed`. Authenticate for the models you intend to use.
 
 **Choose a profile** by name, for example `pwsh -NoProfile -File $selector go`. This sets
 `active` and applies the models locally. To share that choice, version the manifest in your
@@ -101,6 +99,7 @@ choosing whether to `sync` or reselect a profile. Never publish private config o
 
 The [optional backlog](../README.md#optional-project-backlog) is a local Markdown capability, not an MCP integration. Install [`commands/todo.md`](../commands/todo.md) and the complete [`skills/task-backlog/`](../skills/task-backlog/) directory together under `~/.config/opencode`, with Capa prompts/references from the same revision. Preserve existing command/skill overrides and permissions; no provider, MCP, plugin, or backlog-specific configuration is needed. Backlog files belong to the consuming project, not the installation directory.
 
+- **Antigravity:** the optional Desktop and CLI adapter is documented in [`integrations/antigravity/README.md`](../integrations/antigravity/README.md).
 - **Engram:** install it separately so the example's `engram mcp --tools=agent` command is available.
 - **Context7:** configure the remote MCP entry's API key.
 - **Subagent statusline:** [`opencode-subagent-statusline`](https://github.com/Joaquinvesapa/sub-agent-statusline) is an optional terminal plugin that surfaces subagent session state. OpenCode 2 configures terminal plugins in `cli.json`, where `tui.json` plugin entries are not read; 2.x releases do not load on OpenCode 1, which needs `opencode-subagent-statusline@1.3.1` (or `@legacy`) in `tui.json`. It requires Node 22.13 or newer. Do not install it with `opencode plugin add`: that command registers a server plugin in `opencode.json`, where a terminal-only package fails. Restart OpenCode after editing the configuration.
