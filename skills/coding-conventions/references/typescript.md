@@ -16,3 +16,43 @@
 - Chained array operations may add traversals and allocations. Keep the clearest semantics for small or bounded collections; consolidate only when realistic frequency, cardinality, allocation, or hot-path evidence makes the cost material.
 - **Model seams accurately:** Trust established internal contracts while preserving genuine narrowing and absence checks. Resolve type problems through accurate modeling rather than `any`, casts, or non-null assertions that conceal a wrong contract. Localize justified assertions where a real invariant or integration constraint is established but TypeScript cannot express it.
 - Write decimal integer literals with contiguous digits, for example `20000`.
+
+## Shapes
+
+```ts
+// Bad
+function total(items: Item[]) {
+  if (items.length > 0) {
+    return sum(items)
+  } else {
+    return 0
+  }
+}
+
+// Good
+function total(items: Item[]) {
+  if (items.length === 0) return 0
+  return sum(items)
+}
+```
+
+```ts
+// Bad
+let label = 'idle'
+label = describe(state)
+
+// Good
+const label = describe(state)
+```
+
+```ts
+// Bad: star import and unnecessary destructuring that drops object context
+import * as format from './format'
+const { active, id } = session
+if (active) return format.label(id)
+
+// Good: direct import and dot notation preserving context (destructure only when it adds clarity)
+import { formatLabel } from './format'
+if (!session.active) return null
+return formatLabel(session.id)
+```

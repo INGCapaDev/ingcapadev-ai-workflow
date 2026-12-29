@@ -20,7 +20,9 @@ write memory or dispatch review. Reports carry `success | partial | blocked`, ap
 - **Review:** only when requested or approved. Pause writers; `review` freezes independent fresh
   axes; skipped axes are not passes; standalone review reports only. Fix clear in-scope defects
   directly or via a worker and validate; optional, disputed, material or scope-changing
-  decisions go to the human with evidence.
+  decisions go to the human with evidence. **Three-round review stop:** past review round 3,
+  if a task keeps growing or hitting the same class of edge cases, stop patching and
+  simplify, replace the approach, or escalate to the human.
 - **Integrate:** wait for reports; reconcile combined diff and behavior by inspecting diffs,
   companions, exclusions and decisive evidence at its real boundary. Static inspection is not
   runtime proof; worker success and exit codes prove neither completion nor readiness. Preserve

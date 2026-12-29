@@ -21,7 +21,7 @@ A human-in-the-loop development workflow for [OpenCode](https://opencode.ai). Ca
 2. **Back up and merge your OpenCode setup.** Install the following into `~/.config/opencode` (`%USERPROFILE%\.config\opencode` on Windows), preserving their relative paths:
 
    - [`AGENTS.md`](AGENTS.md): merge the baseline with your existing instructions.
-   - The four core development commands in [`commands/`](commands/): `plan.md`, `proceed.md`, `review.md`, and `improve-ai.md`.
+   - The four core development commands in [`commands/`](commands/): `plan.md`, `proceed.md`, `review.md`, and `improve-ai.md`, plus optional helpers `rmslop.md` and `learn.md`.
    - [`prompts/capa/`](prompts/capa/): all role prompts and their references.
    - These complete skill directories: [`orchestration`](skills/orchestration/), [`planning`](skills/planning/), [`review`](skills/review/), [`swarm`](skills/swarm/), [`improve-ai`](skills/improve-ai/), [`code-quality`](skills/code-quality/), [`coding-conventions`](skills/coding-conventions/), and [`writing-for-agents`](skills/writing-for-agents/).
 
@@ -64,6 +64,8 @@ For work with meaningful decisions:
 | `/proceed` | Execute one planned task, then stop for your decision |
 | `/review [ref]` | Read-only second opinion on current work, or changes since a commit |
 | `/improve-ai [focus]` | Inspect session evidence and propose workflow improvements without implementing them |
+| `/rmslop [ref]` | Remove AI-generated slop from the current branch diff |
+| `/learn [focus]` | Extract non-obvious session learnings into the nearest `AGENTS.md` |
 
 **Verification and review are different.** Checks and inspection show the change works. `/review` gives a second opinion from a fresh perspective, against quality standards, your plan, or both. Either way, you inspect the result before anything is accepted — that checkpoint is always yours.
 

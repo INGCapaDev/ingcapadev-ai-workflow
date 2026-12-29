@@ -3,6 +3,8 @@
 .pre-migration-manifest.txt
 
 # Real config with API keys — use opencode.example.json instead
+# Personal runtime & generated references
+skills/agents-md-authoring/references/ref-opencode-monorepo.md
 opencode.json
 
 # Local secrets (see .env.example). The background service does not auto-load
