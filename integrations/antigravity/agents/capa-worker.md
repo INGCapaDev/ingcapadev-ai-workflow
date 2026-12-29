@@ -12,9 +12,6 @@ tools:
   - manage_task
   - send_message
   - search_web
-  - call_mcp_tool
-  - list_resources
-  - read_resource
   - update_focus
 ---
 
