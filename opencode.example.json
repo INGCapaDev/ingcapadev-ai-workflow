@@ -77,9 +77,24 @@
           "effect": "deny"
         },
         {
+          "action": "external_directory",
+          "resource": "C:/Users/YOUR_USERNAME/.config/opencode/**",
+          "effect": "allow"
+        },
+        {
+          "action": "external_directory",
+          "resource": "C:/path/to/opencode/**",
+          "effect": "allow"
+        },
+        {
+          "action": "external_directory",
+          "resource": "C:/Users/YOUR_USERNAME/AppData/Local/Temp/opencode/**",
+          "effect": "allow"
+        },
+        {
           "action": "read",
           "resource": "*",
-          "effect": "ask"
+          "effect": "allow"
         },
         {
           "action": "read",
@@ -632,6 +647,11 @@
     {
       "action": "external_directory",
       "resource": "C:/path/to/opencode/**",
+      "effect": "allow"
+    },
+    {
+      "action": "external_directory",
+      "resource": "C:/Users/YOUR_USERNAME/AppData/Local/Temp/opencode/**",
       "effect": "allow"
     },
     {

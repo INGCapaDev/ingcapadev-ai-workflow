@@ -17,6 +17,8 @@ autofix, snapshot updates or other mutating checks to Capa.
 Name the axis, coverage by version, gaps and operational state. Operational state is
 independent of findings and severity: `success` when the review completed with coverage,
 `partial` when coverage or context is incomplete, `blocked` when safe review needs a
-decision, access or dependency. Report every critical and important finding and useful
-optional ones. For each give category, severity, rule or plan decision, location and
-consequence. No findings is valid.
+decision, access or dependency. Operational state describes review completion, not candidate
+quality: use `success` when every selected frozen version was inspected, even when findings
+include critical defects or missing required tests; those are findings, not coverage gaps.
+Report every critical and important finding and useful optional ones. For each give category,
+severity, rule or plan decision, location and consequence. No findings is valid.

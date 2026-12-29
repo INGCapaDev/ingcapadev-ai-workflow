@@ -32,4 +32,6 @@ important finding and useful optional ones. For each finding give category, seve
 plan decision, location and consequence. No findings is valid. Operational state is independent
 of findings and severity: `success` when the assigned review completed with coverage, `partial`
 when coverage or context is incomplete, `blocked` when safe review needs a decision, access or
-dependency.
+dependency. Operational state describes review completion, not candidate quality: use `success`
+when every selected frozen version was inspected, even when findings include critical defects or
+missing required tests; those are findings, not coverage gaps.
