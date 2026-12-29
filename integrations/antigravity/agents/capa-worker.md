@@ -4,6 +4,18 @@ description: Bounded Capa implementation worker for one assigned task, subtask o
 subagent: true
 mainAgent: false
 model: flash
+tools:
+  - read_file
+  - write_file
+  - edit_file
+  - run_command
+  - manage_task
+  - send_message
+  - search_web
+  - call_mcp_tool
+  - list_resources
+  - read_resource
+  - update_focus
 ---
 
 # Capa Worker

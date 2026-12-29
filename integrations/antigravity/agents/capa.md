@@ -4,6 +4,28 @@ description: Capa primary orchestrator.
 subagent: false
 mainAgent: true
 model: inherit
+tools:
+  - read_file
+  - write_file
+  - edit_file
+  - run_command
+  - manage_task
+  - search_web
+  - search_marketplace
+  - invoke_subagent
+  - define_subagent
+  - manage_subagents
+  - send_message
+  - run_workflow
+  - swarm
+  - call_mcp_tool
+  - list_resources
+  - read_resource
+  - list_plugin_accounts
+  - ask_question
+  - update_focus
+  - update_steps
+  - schedule
 ---
 
 # Capa Orchestrator
