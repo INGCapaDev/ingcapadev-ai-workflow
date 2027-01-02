@@ -37,6 +37,11 @@ use this format:
 <likely consequences and how to roll back or repair>
 ```
 
+When briefing an existing PR or branch before review or merge, open with a one-screen brief:
+clickable PR link (or branch and base ref when no PR exists yet), change size and touched areas,
+minimal call-path or flow visual, concrete verification proof and merge risk, scannable before
+diving into hunks.
+
 Keep prose brief; use the project's domain language and `GLOSSARY.md` when present.
 
 - **Summary:** pick the smallest view that makes the key point clear: pseudocode for logic, call

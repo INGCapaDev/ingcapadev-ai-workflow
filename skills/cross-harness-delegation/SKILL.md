@@ -35,11 +35,11 @@ agy --conversation <conversation_id> --agent capa --output-format json --print-t
 Keep `-p` last with `--output-format json`, bound timeout, inspect `.status`, `.response`, `.error`,
 `.conversation_id`; desktop/CLI never transfer; advisory read-only; Antigravity keeps its permission mode.
 
-- **Continuity:** reuse a session only for same-task correction/follow-up with matching ownership,
-  workspace, role and route; capture `sessionID`/`conversation_id` only from success. Validate
-  identity and scope, never widen permissions silently, keep reviewers fresh per axis without
-  writer session/reasoning. Stale/unsuccessful identity: don't resume; disclose loss; recover only
-  if authorized.
+- **Continuity:** one deliverable per fresh session; resume a closed external session only for
+  direct corrections on that exact deliverable, with matching ownership, workspace, role and route.
+  Capture `sessionID`/`conversation_id` only from success. Validate identity and scope, never widen
+  permissions silently, keep reviewers fresh per axis without writer session/reasoning.
+  Stale/unsuccessful identity: don't resume; disclose loss; recover only if authorized.
 - **Depth limit 1:** delegated runs may use own native subagents if allowed, never the
   originating or another external harness. Set `CAPA_DELEGATION_DEPTH=1` when supported and
   state the restriction; depth >= 1 uses native tools only or returns `blocked`; no loops. One
@@ -47,8 +47,11 @@ Keep `-p` last with `--output-format json`, bound timeout, inspect `.status`, `.
   preserves partial output and reports.
 - **Quota fallback:** explicit, announced, pre-approved. Use `scripts/profile.ps1` via
   `model-profiles` to inspect profiles and routes without dumping private config; pick an
-  adequate profile, never fixed names. Never edit profiles/config during dispatch; an authorized
-  switch follows announcement and a `list` check. Report failure/profile/routes, or `blocked`.
+  adequate profile, never fixed names. When a provider hits quota, never silently downgrade
+  visual/UI, creative or critical frontier review tasks to a weaker tier: announce the limit, keep
+  capability matched via a pre-approved equivalent route, or return `blocked`. Never edit
+  profiles/config during dispatch; an authorized switch follows announcement and a `list` check.
+  Report failure/profile/routes.
 - **Verify results:** exit codes, even 0, prove nothing. Inspect Antigravity `.status == "SUCCESS"`,
   `.error`, `.response` (soft denials exit 0) and OpenCode NDJSON per-record success/tool errors.
   Verify claimed files, diffs, checks and acceptance at the boundary; outcomes `completed | partial

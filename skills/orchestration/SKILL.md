@@ -9,7 +9,10 @@ Direct or trivial work skips this; specialists never delegate, commit, deliver, 
 write memory or dispatch review. Reports carry `success | partial | blocked`, apart from severity.
 
 - **Delegate:** one task when fresh context, specialization, isolation or lower cost beats handoff;
-  Capa owns design, choices and integration. Default one writer; parallel writes need explicit
+  Capa owns design, choices and integration. Before dispatch inspect the surface: `git status`,
+  active workers, and file/port/build boundaries. Observable delegation triggers: mechanical
+  sweeps, broad read-only exploration, and bounded multi-file implementation. Default one writer;
+  parallel writes need explicit
   approval, contracts, isolated workspaces and exclusive paths; never edit an active writer's
   surface. Supply action, requirements, decisions, scope, acceptance, checks, skills; omit secrets;
   resolve conflicts first.
@@ -27,3 +30,6 @@ write memory or dispatch review. Reports carry `success | partial | blocked`, ap
   companions, exclusions and decisive evidence at its real boundary. Static inspection is not
   runtime proof; worker success and exit codes prove neither completion nor readiness. Preserve
   partial evidence, disclose gaps, never infer verdicts, coverage or acceptance; human acceptance closes planned slices.
+- **Session hygiene:** suggest a clean session handoff between major phases or slices, and when
+  context-rot signals appear (re-proposing ruled-out paths, forgetting earlier constraints,
+  repeated symptom patches).

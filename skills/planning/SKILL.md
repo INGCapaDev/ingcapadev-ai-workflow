@@ -5,11 +5,12 @@ description: "Plan material changes, catch up read-only on existing work or comp
 
 # Planning
 
-For status or catch-up, reconcile decisions and plan with the diff and checks; give next action
-without edits, distinguishing accepted, implemented, unverified and blocked outcomes. Planning
-authorizes read-only investigation and a proposal; persisting `PLAN.md` needs explicit final
-approval, implementation separate authorization. `/reslice` or grouping comparison follows
-[read-only regrouping](references/reslice.md).
+For status or catch-up, reconcile decisions and plan with the diff and checks; reply with a
+compact, theme-grouped briefing (what changed, what is settled, what is blocked, one concrete next
+action) without raw ledger or tool dumps, distinguishing accepted, implemented, unverified and
+blocked outcomes. Planning authorizes read-only investigation and a proposal; persisting `PLAN.md`
+needs explicit final approval, implementation separate authorization. `/reslice` or grouping
+comparison follows [read-only regrouping](references/reslice.md).
 
 ## Facts and choices
 

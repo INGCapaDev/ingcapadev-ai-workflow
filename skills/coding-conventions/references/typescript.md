@@ -17,6 +17,14 @@
 - **Model seams accurately:** Trust established internal contracts while preserving genuine narrowing and absence checks. Resolve type problems through accurate modeling rather than `any`, casts, or non-null assertions that conceal a wrong contract. Localize justified assertions where a real invariant or integration constraint is established but TypeScript cannot express it.
 - Write decimal integer literals with contiguous digits, for example `20000`.
 
+## Fast Verification Loop
+
+- Keep the inner edit loop fast with changed-file or cached checks (for example `lint:changed`,
+  linter `--cache`, and targeted Vitest or single-file test runs); save full-suite and full-build
+  checks for integration.
+- Follow `code-quality` red-then-green regression verification at public seams; prune brittle
+  mock-heavy tests that still pass when real behavior or writes are deleted.
+
 ## Shapes
 
 ```ts

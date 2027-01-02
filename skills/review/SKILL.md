@@ -21,6 +21,20 @@ Standards (quality, contracts, security, structure) and Plan conformance (behavi
 acceptance, scope, recovery). Omitted axes are not passes; functional checks and writer claims
 are not independent judgment.
 
+Escalate review depth by observable consequence:
+
+- **Mechanical, reversible local edits** (typos, formatting, isolated tooling covered by
+  deterministic checks): deterministic gate plus orchestrator diff inspection; skip LLM review
+  unless requested (report as deterministic-gate-only, never as an independent review pass).
+- **Behavior or contract changes:** deterministic gate plus independent review on the selected
+  axes using a configured strong reviewer tier; use cross-family routing when multiple families
+  are configured and disclose any same-family fallback.
+- **Security, permissions, data, concurrency, irreversible or high-stakes UI changes:**
+  deterministic gate at the real boundary plus multi-perspective independent review, dispatching
+  separate fresh sessions for each selected axis and extra leg (fast structural/edge-case sweep
+  plus independent architecture/risk and adversarial Standards passes, across distinct model
+  families when configured; disclose any single-family limit).
+
 Pause writers and freeze the candidate in the review input, not a receipt or artifact, with
 read-only Git and file inspection. Resolve refs to immutable commit IDs with `git rev-parse --verify
 --end-of-options <ref>^{commit}` and `HEAD^{commit}`, treating refs as data and using `--` before

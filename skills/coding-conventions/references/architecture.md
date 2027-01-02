@@ -10,3 +10,12 @@ Load this reference for changes that add or reshape responsibilities, module/com
 - **Keep structure proportional:** Prefer feature or module grouping, vertical slices, and screaming architecture when they improve domain ownership and discoverability; choose structure proportional to the project and current boundary.
 - **Discuss meaningful structure:** Follow established organization when it fits; discuss new ownership, dependency boundaries, or materially different organization with the human before implementation. Use the shared code-quality contract-design guidance for that discussion.
 - Adopt DDD, Clean Architecture, dependency injection, or a Result pattern deliberately for actual needs within agreed project conventions and design.
+
+## API design lenses
+
+- **Progressive disclosure:** the common path stays minimal; advanced options stay opt-in.
+- **Domain naming:** names reflect domain concepts and intent, not transport or implementation mechanics.
+- **Single source of truth:** one canonical owner per rule, state or contract.
+- **Shallow call surface:** few cohesive operations over deep wrapper chains or flag-heavy signatures.
+- **Predictable error semantics:** typed, explicit failure modes; never mask operational failures as valid business values.
+- **Caller disproof:** stress-test proposed contracts against real callers, failure paths and edge cases before freezing.
